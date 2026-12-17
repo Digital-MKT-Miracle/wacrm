@@ -1,17 +1,21 @@
+import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
 
-const SUPPORTED_LOCALES = ['en', 'pt', 'es', 'ko'] as const;
+import { isSupportedLocale, LOCALE_COOKIE } from './locales';
 
 export default getRequestConfig(async () => {
-  // Keep the runtime locale in sync with the build-time catalogue alias.
-  // An invalid value must not be returned alongside the English fallback:
-  // next-intl uses the locale for formatting as well as dictionary lookup.
-  const requestedLocale = process.env.NEXT_PUBLIC_APP_LOCALE;
-  const locale = (SUPPORTED_LOCALES as readonly string[]).includes(
-    requestedLocale ?? ''
-  )
-    ? (requestedLocale as (typeof SUPPORTED_LOCALES)[number])
-    : 'en';
+  // A user's pick (Settings → Appearance cookie) wins over the deploy-wide
+  // NEXT_PUBLIC_APP_LOCALE. An invalid value must not be returned alongside
+  // the English fallback: next-intl uses the locale for formatting as well
+  // as dictionary lookup.
+  let cookieLocale: string | undefined;
+  try {
+    cookieLocale = (await cookies()).get(LOCALE_COOKIE)?.value;
+  } catch {
+    // Outside a request (build-time prerender): no cookie.
+  }
+  const requested = isSupportedLocale(cookieLocale) ? cookieLocale : process.env.NEXT_PUBLIC_APP_LOCALE;
+  const locale = isSupportedLocale(requested) ? requested : 'en';
 
   let messages;
   try {

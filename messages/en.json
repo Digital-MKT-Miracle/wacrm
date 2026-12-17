@@ -2117,7 +2117,8 @@
           "name": "Rose",
           "tagline": "Bold and modern — D2C, creator-economy, lifestyle."
         }
-      }
+      },
+      "language": "Language"
     },
     "security": {
       "title": "Login & security",

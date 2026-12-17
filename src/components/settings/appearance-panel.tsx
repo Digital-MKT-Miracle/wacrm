@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, Moon, Palette, SunMoon, Sun } from "lucide-react";
+import { Check, Languages, Moon, Palette, SunMoon, Sun } from "lucide-react";
 
 import { useTheme } from "@/hooks/use-theme";
 import { MODES, THEMES, type Mode, type ThemeId } from "@/lib/themes";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { PICKER_LOCALES, switchLocale } from "@/i18n/locales";
 import { SettingsPanelHead } from "./settings-panel-head";
 
 /**
@@ -23,6 +24,7 @@ import { SettingsPanelHead } from "./settings-panel-head";
 export function AppearancePanel() {
   const { theme, setTheme, mode, setMode } = useTheme();
   const t = useTranslations("Settings.appearance");
+  const locale = useLocale();
 
   return (
     <section className="max-w-3xl animate-in fade-in-50 duration-200">
@@ -30,6 +32,32 @@ export function AppearancePanel() {
         title={t("title")}
         description={t("description")}
       />
+
+      <div className="mb-8 space-y-4">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <Languages className="size-4 text-muted-foreground" />
+          {t("language")}
+        </h3>
+        <div role="radiogroup" aria-label={t("language")} className="grid max-w-md grid-cols-2 gap-3">
+          {PICKER_LOCALES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              role="radio"
+              aria-checked={l.code === locale}
+              lang={l.code}
+              onClick={() => switchLocale(l.code)}
+              className={cn(
+                "flex items-center justify-between rounded-lg border px-4 py-3 text-sm font-medium",
+                l.code === locale ? "border-primary bg-primary/10 text-primary" : "border-border text-foreground hover:bg-muted",
+              )}
+            >
+              {l.label}
+              {l.code === locale && <Check className="size-4" />}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="space-y-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
