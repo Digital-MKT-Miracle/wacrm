@@ -88,19 +88,21 @@ interface NavItem {
    * Purely informational — doesn't affect routing or access.
    */
   beta?: boolean;
+  /** Sidebar group heading key; items without one render in the top group. */
+  section?: "sectionSales" | "sectionMarketing";
 }
 
 const navItems: NavItem[] = [
   { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
   { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
   { href: "/notifications", labelKey: "notifications", icon: Bell },
-  { href: "/contacts", labelKey: "contacts", icon: Users },
-  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
-  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
-  { href: "/reports", labelKey: "reports", icon: BarChart3 },
-  { href: "/automations", labelKey: "automations", icon: Zap },
-  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
-  { href: "/agents", labelKey: "aiAgents", icon: Bot },
+  { href: "/contacts", labelKey: "contacts", icon: Users, section: "sectionSales" },
+  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch, section: "sectionSales" },
+  { href: "/reports", labelKey: "reports", icon: BarChart3, section: "sectionSales" },
+  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio, section: "sectionMarketing" },
+  { href: "/automations", labelKey: "automations", icon: Zap, section: "sectionMarketing" },
+  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true, section: "sectionMarketing" },
+  { href: "/agents", labelKey: "aiAgents", icon: Bot, section: "sectionMarketing" },
 ];
 
 const bottomNavItems = [
@@ -178,7 +180,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
       <aside
         className={cn(
           // Mobile: fixed drawer that slides in from the left.
-          "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col border-r border-border bg-card",
+          "nexus-sidebar fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col border-r border-border bg-background",
           "transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
           // Desktop: static, always visible — reset all the mobile framing.
@@ -209,7 +211,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
           <ul className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {navItems.map((item, index) => {
+              const sectionStart =
+                item.section && item.section !== navItems[index - 1]?.section;
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/dashboard" && pathname.startsWith(item.href));
@@ -226,13 +230,18 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
               return (
                 <li key={item.href}>
+                  {sectionStart && (
+                    <p className="mt-5 mb-1.5 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80">
+                      {t(item.section as string)}
+                    </p>
+                  )}
                   <Link
                     href={item.href}
                     className={cn(
                       // Taller on mobile so fingers can hit the row reliably (≥44px).
                       "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
                       isActive
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-muted text-foreground shadow-sm"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
@@ -281,7 +290,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
                       isActive
-                        ? "bg-primary/10 text-primary"
+                        ? "bg-muted text-foreground shadow-sm"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >

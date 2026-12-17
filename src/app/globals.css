@@ -92,32 +92,32 @@
 
 :root,
 html[data-mode="dark"] {
-  --background: oklch(0.13 0.01 260);
+  --background: oklch(0.13 0.022 268);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.18 0.01 260);
-  --card-2: oklch(0.205 0.01 260);
+  --card: oklch(0.18 0.022 268);
+  --card-2: oklch(0.205 0.022 268);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.18 0.01 260);
+  --popover: oklch(0.18 0.022 268);
   --popover-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.22 0.01 260);
+  --secondary: oklch(0.22 0.022 268);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0.01 260);
-  --accent: oklch(0.22 0.01 260);
+  --muted: oklch(0.22 0.022 268);
+  --muted-foreground: oklch(0.65 0.022 268);
+  --accent: oklch(0.22 0.022 268);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.01 260);
-  --input: oklch(0.28 0.01 260);
+  --border: oklch(0.28 0.022 268);
+  --input: oklch(0.28 0.022 268);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.16 0.01 260);
+  --sidebar: oklch(0.16 0.022 268);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.01 260);
+  --sidebar-accent: oklch(0.22 0.022 268);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
+  --sidebar-border: oklch(0.28 0.022 268);
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
@@ -125,7 +125,7 @@ html[data-mode="dark"] {
 }
 
 html[data-mode="light"] {
-  --background: oklch(0.99 0.002 260);
+  --background: oklch(0.975 0.005 265);
   --foreground: oklch(0.21 0.01 260);
   --card: oklch(1 0 0);
   --card-2: oklch(0.985 0.002 260);
@@ -155,6 +155,20 @@ html[data-mode="light"] {
   --status-warning: #946100;
   --status-serious: #c2532a;
   --status-critical: #c43232;
+}
+
+/* ---- Navy sidebar (both modes) ----
+ * Re-scopes the neutral tokens inside the sidebar so its existing
+ * text-foreground / bg-muted / border-border classes read on navy. */
+.nexus-sidebar {
+  --background: oklch(0.235 0.06 272);
+  --foreground: oklch(0.97 0.005 272);
+  --muted: oklch(0.31 0.065 272);
+  --muted-foreground: oklch(0.76 0.03 272);
+  --accent: oklch(0.31 0.065 272);
+  --accent-foreground: oklch(0.97 0.005 272);
+  --border: oklch(0.32 0.055 272);
+  color: var(--foreground);
 }
 
 /* ---- ACCENT: primary color ---- */

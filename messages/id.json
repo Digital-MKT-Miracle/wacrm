@@ -18,6 +18,8 @@
   },
   "Sidebar": {
     "title": "CRM WA MIRACLE",
+    "sectionSales": "Penjualan",
+    "sectionMarketing": "Pemasaran",
     "primaryNav": "Utama",
     "dashboard": "Dasbor",
     "inbox": "Kotak masuk",

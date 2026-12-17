@@ -18,6 +18,8 @@
   },
   "Sidebar": {
     "title": "CRM WA MIRACLE",
+    "sectionSales": "영업",
+    "sectionMarketing": "마케팅",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
     "inbox": "인박스",
