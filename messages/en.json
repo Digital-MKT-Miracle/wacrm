@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "reports": "Reports"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -58,7 +59,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "reports": "Reports"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -2019,7 +2021,8 @@
       "deals": "Deals & currency",
       "inbox": "Inbox",
       "members": "Team members",
-      "api": "API keys"
+      "api": "API keys",
+      "branches": "Branches"
     },
     "groups": {
       "account": "Account",
@@ -3037,5 +3040,65 @@
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
     }
+  },
+  "Branches": {
+    "title": "Branches",
+    "description": "Tag every chat with a clinic branch. Branches come from the agent who handles the chat, or can be set by hand in the inbox.",
+    "listTitle": "Branches",
+    "listDesc": "Codes must be unique, for example SBY-CL.",
+    "empty": "No branches yet.",
+    "name": "Branch name",
+    "code": "Code",
+    "namePlaceholder": "Surabaya Citraland",
+    "codePlaceholder": "SBY-CL",
+    "add": "Add",
+    "bulkHint": "Or paste a list, one branch per line: Name (CODE)",
+    "bulkLabel": "Branch list",
+    "bulkAdd": "Add {count, plural, =1 {# branch} other {# branches}}",
+    "added": "{count, plural, =1 {Branch added} other {# branches added}}",
+    "duplicateCode": "A branch with that code already exists.",
+    "saveFailed": "Could not save. Try again.",
+    "deleteConfirm": "Delete this branch? Chats keep their history but lose the branch.",
+    "delete": "Delete {name}",
+    "mappingTitle": "Agent mapping",
+    "mappingDesc": "Chats assigned to an agent get the agent's branch automatically.",
+    "memberBranch": "Branch for {name}",
+    "noBranch": "No branch",
+    "branch": "Branch",
+    "clearBranch": "Clear branch",
+    "updateFailed": "Could not update the branch."
+  },
+  "Reports": {
+    "title": "Reports",
+    "description": "Chats per branch and tag, with a downloadable chat list.",
+    "from": "From",
+    "to": "To",
+    "branch": "Branch",
+    "tag": "Tag",
+    "allBranches": "All branches",
+    "allTags": "All tags",
+    "noBranch": "No branch",
+    "refresh": "Refresh",
+    "download": "Download CSV",
+    "loadFailed": "Could not load the report.",
+    "totalChats": "Total chats",
+    "uniqueContacts": "Unique contacts",
+    "uniqueTags": "Unique tags",
+    "chats": "Chats",
+    "chatsPerBranch": "Chats per branch",
+    "topTags": "Top tags",
+    "tagCards": "Per tag",
+    "openClosed": "{open} open · {closed} closed",
+    "noData": "No chats in this period.",
+    "chatList": "Chat list",
+    "tableCapped": "Showing the latest 500. Download the CSV for the full list.",
+    "colDate": "Date",
+    "colContact": "Contact",
+    "colPhone": "Phone",
+    "colBranch": "Branch",
+    "colBranchCode": "Branch code",
+    "colAgent": "Agent",
+    "colStatus": "Status",
+    "colTags": "Tags"
   }
 }

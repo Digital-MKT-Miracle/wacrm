@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "reports": "Relatórios"
   },
   "Header": {
     "dashboard": "Painel",
@@ -58,7 +59,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "reports": "Relatórios"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -2019,7 +2021,8 @@
       "deals": "Negócios e moeda",
       "inbox": "Caixa de entrada",
       "members": "Membros da equipe",
-      "api": "Chaves de API"
+      "api": "Chaves de API",
+      "branches": "Filiais"
     },
     "groups": {
       "account": "Conta",
@@ -3037,5 +3040,65 @@
       "metaApiStatus": "Erro da API da Meta: {status}",
       "syncFailed": "Falha ao sincronizar os modelos"
     }
+  },
+  "Branches": {
+    "title": "Filiais",
+    "description": "Associe cada conversa a uma filial. A filial vem do agente responsável ou pode ser definida manualmente na caixa de entrada.",
+    "listTitle": "Filiais",
+    "listDesc": "Os códigos devem ser únicos, por exemplo SBY-CL.",
+    "empty": "Nenhuma filial ainda.",
+    "name": "Nome da filial",
+    "code": "Código",
+    "namePlaceholder": "Surabaya Citraland",
+    "codePlaceholder": "SBY-CL",
+    "add": "Adicionar",
+    "bulkHint": "Ou cole uma lista, uma filial por linha: Nome (CÓDIGO)",
+    "bulkLabel": "Lista de filiais",
+    "bulkAdd": "Adicionar {count, plural, =1 {# filial} other {# filiais}}",
+    "added": "{count, plural, =1 {Filial adicionada} other {# filiais adicionadas}}",
+    "duplicateCode": "Já existe uma filial com esse código.",
+    "saveFailed": "Não foi possível salvar. Tente novamente.",
+    "deleteConfirm": "Excluir esta filial? As conversas mantêm o histórico, mas perdem a filial.",
+    "delete": "Excluir {name}",
+    "mappingTitle": "Mapeamento de agentes",
+    "mappingDesc": "Conversas atribuídas a um agente recebem a filial do agente automaticamente.",
+    "memberBranch": "Filial de {name}",
+    "noBranch": "Sem filial",
+    "branch": "Filial",
+    "clearBranch": "Remover filial",
+    "updateFailed": "Não foi possível atualizar a filial."
+  },
+  "Reports": {
+    "title": "Relatórios",
+    "description": "Conversas por filial e etiqueta, com lista para download.",
+    "from": "De",
+    "to": "Até",
+    "branch": "Filial",
+    "tag": "Etiqueta",
+    "allBranches": "Todas as filiais",
+    "allTags": "Todas as etiquetas",
+    "noBranch": "Sem filial",
+    "refresh": "Atualizar",
+    "download": "Baixar CSV",
+    "loadFailed": "Não foi possível carregar o relatório.",
+    "totalChats": "Total de conversas",
+    "uniqueContacts": "Contatos únicos",
+    "uniqueTags": "Etiquetas únicas",
+    "chats": "Conversas",
+    "chatsPerBranch": "Conversas por filial",
+    "topTags": "Principais etiquetas",
+    "tagCards": "Por etiqueta",
+    "openClosed": "{open} abertas · {closed} fechadas",
+    "noData": "Nenhuma conversa neste período.",
+    "chatList": "Lista de conversas",
+    "tableCapped": "Mostrando as 500 mais recentes. Baixe o CSV para a lista completa.",
+    "colDate": "Data",
+    "colContact": "Contato",
+    "colPhone": "Telefone",
+    "colBranch": "Filial",
+    "colBranchCode": "Código da filial",
+    "colAgent": "Agente",
+    "colStatus": "Status",
+    "colTags": "Etiquetas"
   }
 }

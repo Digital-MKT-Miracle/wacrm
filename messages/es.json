@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "reports": "Informes"
   },
   "Header": {
     "dashboard": "Panel",
@@ -58,7 +59,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "reports": "Informes"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -2019,7 +2021,8 @@
       "deals": "Negocios y moneda",
       "inbox": "Bandeja de entrada",
       "members": "Miembros del equipo",
-      "api": "Claves de API"
+      "api": "Claves de API",
+      "branches": "Sucursales"
     },
     "groups": {
       "account": "Cuenta",
@@ -3037,5 +3040,65 @@
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
     }
+  },
+  "Branches": {
+    "title": "Sucursales",
+    "description": "Asocia cada chat a una sucursal. La sucursal viene del agente que lo atiende o se puede fijar a mano en la bandeja.",
+    "listTitle": "Sucursales",
+    "listDesc": "Los códigos deben ser únicos, por ejemplo SBY-CL.",
+    "empty": "Aún no hay sucursales.",
+    "name": "Nombre de la sucursal",
+    "code": "Código",
+    "namePlaceholder": "Surabaya Citraland",
+    "codePlaceholder": "SBY-CL",
+    "add": "Añadir",
+    "bulkHint": "O pega una lista, una sucursal por línea: Nombre (CÓDIGO)",
+    "bulkLabel": "Lista de sucursales",
+    "bulkAdd": "Añadir {count, plural, =1 {# sucursal} other {# sucursales}}",
+    "added": "{count, plural, =1 {Sucursal añadida} other {# sucursales añadidas}}",
+    "duplicateCode": "Ya existe una sucursal con ese código.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "deleteConfirm": "¿Eliminar esta sucursal? Los chats conservan su historial pero pierden la sucursal.",
+    "delete": "Eliminar {name}",
+    "mappingTitle": "Asignación de agentes",
+    "mappingDesc": "Los chats asignados a un agente reciben su sucursal automáticamente.",
+    "memberBranch": "Sucursal de {name}",
+    "noBranch": "Sin sucursal",
+    "branch": "Sucursal",
+    "clearBranch": "Quitar sucursal",
+    "updateFailed": "No se pudo actualizar la sucursal."
+  },
+  "Reports": {
+    "title": "Informes",
+    "description": "Chats por sucursal y etiqueta, con una lista descargable.",
+    "from": "Desde",
+    "to": "Hasta",
+    "branch": "Sucursal",
+    "tag": "Etiqueta",
+    "allBranches": "Todas las sucursales",
+    "allTags": "Todas las etiquetas",
+    "noBranch": "Sin sucursal",
+    "refresh": "Actualizar",
+    "download": "Descargar CSV",
+    "loadFailed": "No se pudo cargar el informe.",
+    "totalChats": "Chats totales",
+    "uniqueContacts": "Contactos únicos",
+    "uniqueTags": "Etiquetas únicas",
+    "chats": "Chats",
+    "chatsPerBranch": "Chats por sucursal",
+    "topTags": "Etiquetas principales",
+    "tagCards": "Por etiqueta",
+    "openClosed": "{open} abiertos · {closed} cerrados",
+    "noData": "No hay chats en este periodo.",
+    "chatList": "Lista de chats",
+    "tableCapped": "Se muestran los 500 más recientes. Descarga el CSV para la lista completa.",
+    "colDate": "Fecha",
+    "colContact": "Contacto",
+    "colPhone": "Teléfono",
+    "colBranch": "Sucursal",
+    "colBranchCode": "Código de sucursal",
+    "colAgent": "Agente",
+    "colStatus": "Estado",
+    "colTags": "Etiquetas"
   }
 }

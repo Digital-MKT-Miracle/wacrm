@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
+import { BranchPicker } from "@/components/inbox/branch-picker";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { usePresence } from "@/hooks/use-presence";
@@ -1123,6 +1124,8 @@ export function MessageThread({
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <BranchPicker conversationId={conversation.id} assignedAgentId={assignedAgentId} />
 
           {/* Assign dropdown */}
           <DropdownMenu>

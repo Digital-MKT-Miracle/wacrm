@@ -41,7 +41,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "reports": "보고서"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -58,7 +59,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "reports": "보고서"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -2019,7 +2021,8 @@
       "deals": "딜 & 통화",
       "inbox": "인박스",
       "members": "팀원",
-      "api": "API 키"
+      "api": "API 키",
+      "branches": "지점"
     },
     "groups": {
       "account": "계정",
@@ -3037,5 +3040,65 @@
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
     }
+  },
+  "Branches": {
+    "title": "지점",
+    "description": "모든 채팅에 지점을 지정합니다. 담당 상담원의 지점이 자동으로 지정되며, 받은편지함에서 직접 설정할 수도 있습니다.",
+    "listTitle": "지점",
+    "listDesc": "코드는 고유해야 합니다(예: SBY-CL).",
+    "empty": "아직 지점이 없습니다.",
+    "name": "지점 이름",
+    "code": "코드",
+    "namePlaceholder": "Surabaya Citraland",
+    "codePlaceholder": "SBY-CL",
+    "add": "추가",
+    "bulkHint": "또는 한 줄에 하나씩 목록을 붙여넣으세요: 이름 (코드)",
+    "bulkLabel": "지점 목록",
+    "bulkAdd": "지점 {count}개 추가",
+    "added": "지점 {count}개가 추가되었습니다",
+    "duplicateCode": "같은 코드의 지점이 이미 있습니다.",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "deleteConfirm": "이 지점을 삭제할까요? 채팅 기록은 유지되지만 지점 정보는 사라집니다.",
+    "delete": "{name} 삭제",
+    "mappingTitle": "상담원 매핑",
+    "mappingDesc": "상담원에게 배정된 채팅에는 해당 상담원의 지점이 자동으로 지정됩니다.",
+    "memberBranch": "{name}의 지점",
+    "noBranch": "지점 없음",
+    "branch": "지점",
+    "clearBranch": "지점 해제",
+    "updateFailed": "지점을 업데이트하지 못했습니다."
+  },
+  "Reports": {
+    "title": "보고서",
+    "description": "지점·태그별 채팅 수와 다운로드 가능한 채팅 목록.",
+    "from": "시작",
+    "to": "종료",
+    "branch": "지점",
+    "tag": "태그",
+    "allBranches": "모든 지점",
+    "allTags": "모든 태그",
+    "noBranch": "지점 없음",
+    "refresh": "새로고침",
+    "download": "CSV 다운로드",
+    "loadFailed": "보고서를 불러오지 못했습니다.",
+    "totalChats": "전체 채팅",
+    "uniqueContacts": "고유 연락처",
+    "uniqueTags": "고유 태그",
+    "chats": "채팅",
+    "chatsPerBranch": "지점별 채팅",
+    "topTags": "상위 태그",
+    "tagCards": "태그별",
+    "openClosed": "열림 {open} · 종료 {closed}",
+    "noData": "이 기간에 채팅이 없습니다.",
+    "chatList": "채팅 목록",
+    "tableCapped": "최근 500건만 표시됩니다. 전체 목록은 CSV를 다운로드하세요.",
+    "colDate": "날짜",
+    "colContact": "연락처",
+    "colPhone": "전화번호",
+    "colBranch": "지점",
+    "colBranchCode": "지점 코드",
+    "colAgent": "상담원",
+    "colStatus": "상태",
+    "colTags": "태그"
   }
 }
