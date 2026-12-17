@@ -48,6 +48,7 @@ export const CURRENCIES: CurrencyOption[] = [
   { code: "SGD", label: t("SGD"), symbol: "S$" },
   { code: "MXN", label: t("MXN"), symbol: "$" },
   { code: "COP", label: t("COP"), symbol: "$" },
+  { code: "IDR", label: t("IDR"), symbol: "Rp" },
 ];
 
 /**
