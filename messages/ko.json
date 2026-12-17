@@ -3070,7 +3070,7 @@
   },
   "Reports": {
     "title": "보고서",
-    "description": "지점·태그별 채팅 수와 다운로드 가능한 채팅 목록.",
+    "description": "지점·태그별 채팅, 응답 시간, 다운로드 가능한 채팅 목록.",
     "from": "시작",
     "to": "종료",
     "branch": "지점",
@@ -3099,6 +3099,38 @@
     "colBranchCode": "지점 코드",
     "colAgent": "상담원",
     "colStatus": "상태",
-    "colTags": "태그"
+    "colTags": "태그",
+    "tabChats": "채팅",
+    "tabResponse": "응답 시간",
+    "response": {
+      "loadFailed": "응답 시간을 불러오지 못했습니다.",
+      "replies": "응답",
+      "firstResponse": "첫 응답(중앙값)",
+      "medianOf": "채팅 {count}건 기준",
+      "medianResponse": "응답 시간(중앙값)",
+      "avg": "평균 {value}",
+      "withinTarget": "{target} 이내 응답",
+      "ofAnswered": "응답 {count}건 중",
+      "unanswered": "미응답",
+      "ofQuestions": "질문 {count}건 중",
+      "distribution": "고객이 답변을 받기까지 걸린 시간",
+      "bucket_lt1": "< 1분",
+      "bucket_1to5": "1–5분",
+      "bucket_5to15": "5–15분",
+      "bucket_15to60": "15–60분",
+      "bucket_1to4h": "1–4시간",
+      "bucket_gt4h": "> 4시간",
+      "byAgent": "상담원별",
+      "byBranch": "지점별",
+      "agent": "상담원",
+      "branch": "지점",
+      "questions": "질문",
+      "median": "중앙값",
+      "average": "평균",
+      "sla": "목표 달성",
+      "noBranch": "지점 없음",
+      "noData": "이 기간에 고객 메시지가 없습니다.",
+      "footnote": "고객 메시지부터 사람의 다음 답변까지 측정하며, 봇·AI 답변은 제외됩니다. 영업시간이 아닌 24시간 기준입니다. 목표는 설정 → 받은편지함에서 바꿀 수 있습니다."
+    }
   }
 }

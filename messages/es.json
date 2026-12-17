@@ -3070,7 +3070,7 @@
   },
   "Reports": {
     "title": "Informes",
-    "description": "Chats por sucursal y etiqueta, con una lista descargable.",
+    "description": "Chats por sucursal y etiqueta, tiempos de respuesta y una lista descargable.",
     "from": "Desde",
     "to": "Hasta",
     "branch": "Sucursal",
@@ -3099,6 +3099,38 @@
     "colBranchCode": "Código de sucursal",
     "colAgent": "Agente",
     "colStatus": "Estado",
-    "colTags": "Etiquetas"
+    "colTags": "Etiquetas",
+    "tabChats": "Chats",
+    "tabResponse": "Tiempo de respuesta",
+    "response": {
+      "loadFailed": "No se pudieron cargar los tiempos de respuesta.",
+      "replies": "Respuestas",
+      "firstResponse": "Primera respuesta (mediana)",
+      "medianOf": "en {count, plural, =1 {# chat} other {# chats}}",
+      "medianResponse": "Tiempo de respuesta (mediana)",
+      "avg": "Promedio {value}",
+      "withinTarget": "Respondidos en {target}",
+      "ofAnswered": "de {count} respondidos",
+      "unanswered": "Sin respuesta",
+      "ofQuestions": "de {count} preguntas",
+      "distribution": "Qué tan rápido recibieron respuesta los clientes",
+      "bucket_lt1": "< 1 min",
+      "bucket_1to5": "1–5 min",
+      "bucket_5to15": "5–15 min",
+      "bucket_15to60": "15–60 min",
+      "bucket_1to4h": "1–4 h",
+      "bucket_gt4h": "> 4 h",
+      "byAgent": "Por agente",
+      "byBranch": "Por sucursal",
+      "agent": "Agente",
+      "branch": "Sucursal",
+      "questions": "Preguntas",
+      "median": "Mediana",
+      "average": "Promedio",
+      "sla": "En objetivo",
+      "noBranch": "Sin sucursal",
+      "noData": "No hay mensajes de clientes en este periodo.",
+      "footnote": "Se mide desde el mensaje del cliente hasta la siguiente respuesta de una persona; no cuentan las respuestas de bot ni de IA. Tiempos 24/7, no en horario laboral. Cambia el objetivo en Ajustes → Bandeja."
+    }
   }
 }

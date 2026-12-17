@@ -3070,7 +3070,7 @@
   },
   "Reports": {
     "title": "Reports",
-    "description": "Chats per branch and tag, with a downloadable chat list.",
+    "description": "Chats per branch and tag, response times, and a downloadable chat list.",
     "from": "From",
     "to": "To",
     "branch": "Branch",
@@ -3099,6 +3099,38 @@
     "colBranchCode": "Branch code",
     "colAgent": "Agent",
     "colStatus": "Status",
-    "colTags": "Tags"
+    "colTags": "Tags",
+    "tabChats": "Chats",
+    "tabResponse": "Response time",
+    "response": {
+      "loadFailed": "Could not load response times.",
+      "replies": "Replies",
+      "firstResponse": "First response (median)",
+      "medianOf": "across {count, plural, =1 {# chat} other {# chats}}",
+      "medianResponse": "Response time (median)",
+      "avg": "Average {value}",
+      "withinTarget": "Answered within {target}",
+      "ofAnswered": "of {count} answered",
+      "unanswered": "Unanswered",
+      "ofQuestions": "of {count} questions",
+      "distribution": "How fast customers got an answer",
+      "bucket_lt1": "< 1 min",
+      "bucket_1to5": "1–5 min",
+      "bucket_5to15": "5–15 min",
+      "bucket_15to60": "15–60 min",
+      "bucket_1to4h": "1–4 h",
+      "bucket_gt4h": "> 4 h",
+      "byAgent": "Per agent",
+      "byBranch": "Per branch",
+      "agent": "Agent",
+      "branch": "Branch",
+      "questions": "Questions",
+      "median": "Median",
+      "average": "Average",
+      "sla": "In target",
+      "noBranch": "No branch",
+      "noData": "No customer messages in this period.",
+      "footnote": "Measured from a customer's message to the next reply by a person; bot and AI replies are not counted. Times are 24/7, not business hours. Change the target in Settings → Inbox."
+    }
   }
 }

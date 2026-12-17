@@ -3070,7 +3070,7 @@
   },
   "Reports": {
     "title": "Relatórios",
-    "description": "Conversas por filial e etiqueta, com lista para download.",
+    "description": "Conversas por filial e etiqueta, tempos de resposta e lista para download.",
     "from": "De",
     "to": "Até",
     "branch": "Filial",
@@ -3099,6 +3099,38 @@
     "colBranchCode": "Código da filial",
     "colAgent": "Agente",
     "colStatus": "Status",
-    "colTags": "Etiquetas"
+    "colTags": "Etiquetas",
+    "tabChats": "Conversas",
+    "tabResponse": "Tempo de resposta",
+    "response": {
+      "loadFailed": "Não foi possível carregar os tempos de resposta.",
+      "replies": "Respostas",
+      "firstResponse": "Primeira resposta (mediana)",
+      "medianOf": "em {count, plural, =1 {# conversa} other {# conversas}}",
+      "medianResponse": "Tempo de resposta (mediana)",
+      "avg": "Média {value}",
+      "withinTarget": "Respondidas em até {target}",
+      "ofAnswered": "de {count} respondidas",
+      "unanswered": "Sem resposta",
+      "ofQuestions": "de {count} perguntas",
+      "distribution": "Com que rapidez os clientes foram respondidos",
+      "bucket_lt1": "< 1 min",
+      "bucket_1to5": "1–5 min",
+      "bucket_5to15": "5–15 min",
+      "bucket_15to60": "15–60 min",
+      "bucket_1to4h": "1–4 h",
+      "bucket_gt4h": "> 4 h",
+      "byAgent": "Por agente",
+      "byBranch": "Por filial",
+      "agent": "Agente",
+      "branch": "Filial",
+      "questions": "Perguntas",
+      "median": "Mediana",
+      "average": "Média",
+      "sla": "Na meta",
+      "noBranch": "Sem filial",
+      "noData": "Nenhuma mensagem de cliente neste período.",
+      "footnote": "Medido da mensagem do cliente até a próxima resposta de uma pessoa; respostas de bot e IA não contam. Tempos em 24/7, não em horário comercial. Altere a meta em Configurações → Caixa de entrada."
+    }
   }
 }
