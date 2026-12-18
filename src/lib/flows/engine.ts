@@ -62,6 +62,7 @@ import {
   AUTO_ADVANCING_NODE_TYPES,
   MAX_NODES_PER_ADVANCE,
 } from "./types";
+import { isNewUnknownTouch, saveSelfReportedSource } from "./source-question";
 
 // ============================================================
 // Pure helpers — extracted so engine.test.ts can exercise them
@@ -353,6 +354,7 @@ async function findEntryFlow(
   accountId: string,
   message: ParsedInbound,
   isFirstInbound: boolean,
+  conversationId: string,
 ): Promise<FlowRow | null> {
   // A tap used to be rejected outright here, on the reasoning that
   // interactive replies are responses to existing prompts. That holds
@@ -376,12 +378,25 @@ async function findEntryFlow(
   if (error || !flows) return null;
 
   const typed = flows as FlowRow[];
+  let newUnknownTouch: boolean | undefined;
   for (const flow of typed) {
     if (flow.trigger_type === "keyword") {
       const cfg = flow.trigger_config as KeywordTriggerConfig;
       if (candidates.some((text) => matchesKeywordTrigger(text, cfg))) {
         return flow;
       }
+    } else if (
+      flow.trigger_type === "first_inbound_message" &&
+      (flow.trigger_config as { unknown_source?: boolean }).unknown_source === true
+    ) {
+      // Source question: fires on the first message of every new
+      // conversation touch whose source is unknown (see source-question.ts).
+      newUnknownTouch ??= await isNewUnknownTouch(
+        db,
+        conversationId,
+        message.meta_message_id,
+      );
+      if (newUnknownTouch) return flow;
     } else if (flow.trigger_type === "first_inbound_message" && isFirstInbound) {
       // Also reachable by a tap now: a broadcast template with a
       // quick-reply button can genuinely be what prompts a contact's
@@ -1047,6 +1062,7 @@ export async function dispatchInboundToFlows(
       input.accountId,
       input.message,
       input.isFirstInboundMessage,
+      input.conversationId,
     );
     if (!flow || !flow.entry_node_id) {
       return { consumed: false, outcome: "no_match" };
@@ -1124,6 +1140,9 @@ async function handleReplyForActiveRun(
   if (matched) {
     if (!(await claimReplyTransition(db, run, matched))) {
       return lostReplyRace(db, run, currentNode.node_key);
+    }
+    if (message.kind === "interactive_reply" && run.conversation_id) {
+      await saveSelfReportedSource(db, run.conversation_id, message.reply_id);
     }
     const outcome = await advanceFromNodeKey(db, run, matched, nodes);
     return {

@@ -16,7 +16,7 @@ import {
 import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
-import { captureReferralSource } from '@/lib/contacts/referral-source'
+import { recordMetaReferral } from '@/lib/contacts/referral-source'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -644,15 +644,6 @@ async function processMessage(
   if (!contactOutcome) return
   const contactRecord = contactOutcome.contact
 
-  if (message.referral && !contactRecord.referral_source) {
-    await captureReferralSource(
-      supabaseAdmin(),
-      contactRecord.id,
-      message.referral,
-      message.timestamp
-    )
-  }
-
   // Find or create conversation
   const convResult = await findOrCreateConversation(
     accountId,
@@ -736,6 +727,19 @@ async function processMessage(
         : 'text'        // reaction, unknown → text fallback
 
   const receivedAt = new Date(parseInt(message.timestamp) * 1000).toISOString()
+
+  // Click-to-WhatsApp ad: open a meta_referral touch BEFORE the message
+  // row lands, so the messages trigger (track_conversation_source) stamps
+  // this message onto that touch instead of opening an unknown one. The
+  // exists-check keeps Meta's retries of the same message from opening a
+  // second touch. shortcut: two concurrent first deliveries can still
+  // both pass it; Meta retries are seconds apart, revisit if dupes show up.
+  if (
+    message.referral &&
+    !(await lookupInternalIdByMetaId(message.id, conversation.id))
+  ) {
+    await recordMetaReferral(supabaseAdmin(), conversation.id, message.referral)
+  }
 
   // Idempotent insert. Meta retries webhook deliveries (a slow ack, a
   // transient 5xx), and each retry replays the exact same message.id. The

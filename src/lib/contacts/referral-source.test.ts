@@ -1,9 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
-  captureReferralSource,
+  recordMetaReferral,
   parseReferral,
-  referralReceivedAt,
   safeReferralUrl,
 } from './referral-source'
 
@@ -91,84 +90,38 @@ describe('safeReferralUrl', () => {
   )
 })
 
-describe('referralReceivedAt', () => {
-  const now = new Date('2026-11-17T12:00:00.000Z')
-
-  it('converts Meta epoch seconds to ISO', () => {
-    expect(referralReceivedAt('1700000000', now)).toBe('2023-11-14T22:13:20.000Z')
-  })
-
-  it.each([undefined, '', 'abc', '-5', '1e20'])('falls back to now for %j', (value) => {
-    expect(referralReceivedAt(value, now)).toBe(now.toISOString())
-  })
-})
-
-interface RecordedUpdate {
-  table: string
-  payload: Record<string, unknown> | null
-  eq: [string, unknown][]
-  is: [string, unknown][]
-}
-
 function stubClient(result: { data: unknown; error: { message: string } | null }) {
-  const calls: RecordedUpdate[] = []
+  const calls: { name: string; args: Record<string, unknown> }[] = []
   const client = {
-    from(table: string) {
-      const rec: RecordedUpdate = { table, payload: null, eq: [], is: [] }
-      calls.push(rec)
-      const builder = {
-        update(payload: Record<string, unknown>) {
-          rec.payload = payload
-          return builder
-        },
-        eq(column: string, value: unknown) {
-          rec.eq.push([column, value])
-          return builder
-        },
-        is(column: string, value: unknown) {
-          rec.is.push([column, value])
-          return builder
-        },
-        select() {
-          return Promise.resolve(result)
-        },
-      }
-      return builder
+    rpc(name: string, args: Record<string, unknown>) {
+      calls.push({ name, args })
+      return Promise.resolve(result)
     },
   }
   return { client: client as unknown as SupabaseClient, calls }
 }
 
-describe('captureReferralSource', () => {
-  it('writes the parsed referral only while the contact has none', async () => {
-    const { client, calls } = stubClient({ data: [{ id: 'c1' }], error: null })
+describe('recordMetaReferral', () => {
+  it('sends the parsed referral to record_meta_referral', async () => {
+    const { client, calls } = stubClient({ data: 'touch-1', error: null })
 
-    const stored = await captureReferralSource(client, 'c1', metaReferral, '1700000000')
-
-    expect(stored).toBe(true)
-    expect(calls).toHaveLength(1)
-    expect(calls[0].table).toBe('contacts')
-    expect(calls[0].payload).toEqual({
-      referral_source: parseReferral(metaReferral),
-      referral_received_at: '2023-11-14T22:13:20.000Z',
-    })
-    expect(calls[0].eq).toEqual([['id', 'c1']])
-    expect(calls[0].is).toEqual([['referral_source', null]])
+    expect(await recordMetaReferral(client, 'conv-1', metaReferral)).toBe('touch-1')
+    expect(calls).toEqual([
+      {
+        name: 'record_meta_referral',
+        args: { p_conversation_id: 'conv-1', p_referral: parseReferral(metaReferral) },
+      },
+    ])
   })
 
-  it('reports false when a first-touch source already exists', async () => {
-    const { client } = stubClient({ data: [], error: null })
-    expect(await captureReferralSource(client, 'c1', metaReferral, '1700000000')).toBe(false)
-  })
-
-  it('issues no query for an unusable referral', async () => {
-    const { client, calls } = stubClient({ data: [], error: null })
-    expect(await captureReferralSource(client, 'c1', { source_url: 'javascript:x' }, '1700000000')).toBe(false)
+  it('issues no call for an unusable referral', async () => {
+    const { client, calls } = stubClient({ data: null, error: null })
+    expect(await recordMetaReferral(client, 'conv-1', { source_url: 'javascript:x' })).toBeNull()
     expect(calls).toHaveLength(0)
   })
 
   it('swallows a database error', async () => {
     const { client } = stubClient({ data: null, error: { message: 'boom' } })
-    expect(await captureReferralSource(client, 'c1', metaReferral, '1700000000')).toBe(false)
+    expect(await recordMetaReferral(client, 'conv-1', metaReferral)).toBeNull()
   })
 })

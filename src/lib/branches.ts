@@ -29,3 +29,8 @@ export function toCsv(rows: (string | number | null | undefined)[][]): string {
   };
   return "\uFEFF" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
 }
+
+/** campaign_codes.code form: trimmed, upper case, no leading '#'. */
+export function normalizeCampaignCode(raw: string): string {
+  return raw.trim().replace(/^#+/, "").trim().toUpperCase();
+}

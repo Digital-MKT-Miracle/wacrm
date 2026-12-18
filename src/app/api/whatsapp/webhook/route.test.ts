@@ -1052,37 +1052,44 @@ describe('inbound webhook: Click-to-WhatsApp referral source (#725)', () => {
     },
   }
 
-  it('stores the referral as the first-touch source', async () => {
+  const referralCalls = () =>
+    h.state.rpcCalls.filter((c) => c.name === 'record_meta_referral')
+
+  it('opens a meta_referral touch via the RPC', async () => {
     await runWebhook(REFERRAL_MESSAGE)
 
-    expect(h.state.contactUpdates).toContainEqual({
-      referral_source: {
-        source_type: 'ad',
-        source_id: '120200000000000',
-        source_url: 'https://fb.me/3cr4Wqqkv',
-        headline: 'Spring sale',
-        ctwa_clid: 'ARAkLkA8rmlFeiCktEJQ',
+    expect(referralCalls()).toEqual([
+      {
+        name: 'record_meta_referral',
+        args: {
+          p_conversation_id: 'conv-1',
+          p_referral: {
+            source_type: 'ad',
+            source_id: '120200000000000',
+            source_url: 'https://fb.me/3cr4Wqqkv',
+            headline: 'Spring sale',
+            ctwa_clid: 'ARAkLkA8rmlFeiCktEJQ',
+          },
+        },
       },
-      referral_received_at: '2023-11-14T22:13:20.000Z',
-    })
+    ])
+    // The RPC is the only writer of the contact's referral columns.
+    expect(h.state.contactUpdates).toHaveLength(0)
+    expect(h.state.upsertCalls).toHaveLength(1)
   })
 
-  it('leaves an existing first-touch source alone', async () => {
-    mockFindExistingContact.mockResolvedValue({
-      id: 'contact-1',
-      name: 'Ada',
-      phone: '15551230000',
-      referral_source: { source_type: 'post', headline: 'Earlier post' },
-    })
+  it('skips the RPC when Meta retries a message already stored', async () => {
+    h.state.replyContextParent = { id: 'msg-1' }
 
     await runWebhook(REFERRAL_MESSAGE)
 
-    expect(h.state.contactUpdates).toHaveLength(0)
+    expect(referralCalls()).toHaveLength(0)
   })
 
   it('writes nothing for a message without a referral', async () => {
     await runWebhook()
 
+    expect(referralCalls()).toHaveLength(0)
     expect(h.state.contactUpdates).toHaveLength(0)
   })
 })

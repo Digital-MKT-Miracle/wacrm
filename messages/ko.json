@@ -2024,7 +2024,8 @@
       "inbox": "인박스",
       "members": "팀원",
       "api": "API 키",
-      "branches": "지점"
+      "branches": "지점",
+      "campaign-codes": "캠페인 코드"
     },
     "groups": {
       "account": "계정",
@@ -2602,6 +2603,10 @@
       "askEmail": "감사합니다, {name}님! 업무용 이메일 주소를 알려주세요.",
       "askCompany": "거의 끝났습니다 — 회사 이름이 무엇인가요?",
       "handoffNote": "신규 리드 — 이름={name}, 이메일={email}, 회사={company}."
+    },
+    "source_question": {
+      "name": "유입 경로 질문",
+      "description": "유입 경로를 알 수 없는 새 채팅마다 프로모션을 어디서 알게 되었는지 묻고 답변을 채팅에 저장합니다."
     }
   },
   "LibErrors": {
@@ -3134,6 +3139,60 @@
       "noBranch": "지점 없음",
       "noData": "이 기간에 고객 메시지가 없습니다.",
       "footnote": "고객 메시지부터 사람의 다음 답변까지 측정하며, 봇·AI 답변은 제외됩니다. 영업시간이 아닌 24시간 기준입니다. 목표는 설정 → 받은편지함에서 바꿀 수 있습니다."
+    }
+  },
+  "TouchSource": {
+    "label": "유입 경로",
+    "unknownSource": "알 수 없는 경로",
+    "updateFailed": "유입 경로를 업데이트하지 못했습니다.",
+    "level": {
+      "meta_referral": "Meta 광고(리퍼럴)",
+      "code": "캠페인 코드",
+      "time_match": "링크 클릭",
+      "self_reported": "고객 응답",
+      "unknown": "알 수 없음"
+    },
+    "channel": {
+      "meta_ctwa": "Meta 광고",
+      "meta_form": "Meta 양식",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "인플루언서",
+      "organic": "자연 유입",
+      "walk_in": "방문",
+      "referral": "지인 / 가족",
+      "other": "기타"
+    }
+  },
+  "CampaignCodes": {
+    "title": "캠페인 코드",
+    "description": "환자가 첫 메시지에 입력하는 코드(예: PROMO-BPN)입니다. 코드가 포함된 채팅은 해당 캠페인으로 집계됩니다.",
+    "listTitle": "코드",
+    "listDesc": "'#' 없이 대문자로 저장됩니다.",
+    "empty": "아직 캠페인 코드가 없습니다.",
+    "code": "코드",
+    "channelLabel": "채널",
+    "branch": "지점",
+    "allBranches": "모든 지점",
+    "campaignName": "캠페인 이름",
+    "codeHint": "3자 이상, 예: PROMO-BPN.",
+    "willSave": "{code}(으)로 저장됩니다",
+    "add": "코드 추가",
+    "duplicateCode": "이미 있는 코드입니다.",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "deleteConfirm": "이 코드를 삭제할까요? 이미 집계된 채팅은 유지되지만 코드와의 연결은 사라집니다.",
+    "delete": "{code} 삭제",
+    "channel": {
+      "meta": "Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "인플루언서",
+      "organic": "자연 유입",
+      "other": "기타"
     }
   }
 }

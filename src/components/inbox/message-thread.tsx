@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
 import { BranchPicker } from "@/components/inbox/branch-picker";
+import { TouchSource } from "@/components/inbox/touch-source";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { usePresence } from "@/hooks/use-presence";
@@ -1126,6 +1127,10 @@ export function MessageThread({
           </DropdownMenu>
 
           <BranchPicker conversationId={conversation.id} assignedAgentId={assignedAgentId} />
+          <TouchSource
+            conversationId={conversation.id}
+            refreshKey={conversation.last_message_at}
+          />
 
           {/* Assign dropdown */}
           <DropdownMenu>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseBranchLines, toCsv } from "./branches";
+import { normalizeCampaignCode, parseBranchLines, toCsv } from "./branches";
 
 describe("parseBranchLines", () => {
   it("parses Qontak-style lines and skips junk and duplicates", () => {
@@ -18,5 +18,12 @@ describe("parseBranchLines", () => {
 describe("toCsv", () => {
   it("quotes, escapes and neutralises formulas", () => {
     expect(toCsv([["a,b", 'x"y', "=SUM(1)", null, 3]])).toBe('\uFEFF"a,b","x""y",\'=SUM(1),,3');
+  });
+});
+
+describe("normalizeCampaignCode", () => {
+  it("strips '#', trims and upper-cases", () => {
+    expect(normalizeCampaignCode("  #promo-bpn12 ")).toBe("PROMO-BPN12");
+    expect(normalizeCampaignCode("##  ig01")).toBe("IG01");
   });
 });

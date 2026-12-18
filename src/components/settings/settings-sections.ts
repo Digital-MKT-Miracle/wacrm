@@ -5,6 +5,7 @@ import {
   Inbox,
   KeyRound,
   LayoutGrid,
+  Megaphone,
   Palette,
   PlugZap,
   Shield,
@@ -35,6 +36,7 @@ export const SETTINGS_SECTIONS = [
   'fields',
   'deals',
   'branches',
+  'campaign-codes',
   'members',
   'api',
 ] as const;
@@ -63,6 +65,7 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'workspace' },
   deals: { id: 'deals', label: 'Deals & currency', icon: Coins, group: 'workspace' },
   branches: { id: 'branches', label: 'Branches', icon: Building2, group: 'workspace' },
+  'campaign-codes': { id: 'campaign-codes', label: 'Campaign codes', icon: Megaphone, group: 'workspace' },
   members: { id: 'members', label: 'Team members', icon: UsersRound, group: 'workspace' },
   api: { id: 'api', label: 'API keys', icon: KeyRound, group: 'workspace' },
 };

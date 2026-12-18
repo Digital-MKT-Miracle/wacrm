@@ -82,3 +82,24 @@ jobs:
         run: |
           db=$(docker ps --filter name=supabase_db_ --format '{{.Names}}' | head -n 1)
           docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/ci/tenant-write-checks.sql
+
+      # Campaign source per chat (clinic pack 5.1): drive the real webhook
+      # route against this database. Needs auth (to create a user) and the
+      # REST API on top of the Postgres started above.
+      - name: Start the API stack
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,supavisor,postgres-meta
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Attribution end-to-end test
+        run: |
+          eval "$(supabase status -o env)"
+          # The suite skips itself without these; fail instead of passing empty.
+          test -n "$API_URL" && test -n "$SERVICE_ROLE_KEY"
+          SUPABASE_E2E_URL="$API_URL" SUPABASE_E2E_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
+            npx vitest run src/app/api/whatsapp/webhook/attribution.e2e.test.ts
