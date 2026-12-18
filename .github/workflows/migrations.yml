@@ -83,10 +83,22 @@ jobs:
           db=$(docker ps --filter name=supabase_db_ --format '{{.Names}}' | head -n 1)
           docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/ci/tenant-write-checks.sql
 
-      # Campaign source per chat (clinic pack 5.1): drive the real webhook
-      # route against this database. Needs auth (to create a user) and the
-      # REST API on top of the Postgres started above.
-      - name: Start the API stack
+  # Campaign source per chat (clinic pack 5.1): drive the real webhook route
+  # against a full local stack. A separate job because `supabase start` is a
+  # no-op ("already running") once `db start` has run, which left auth and
+  # the REST API down in the job above.
+  e2e:
+    name: Attribution end-to-end test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.113.0
+
+      # Fresh volume, so this also applies every migration.
+      - name: Start Supabase (database, auth, REST)
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,supavisor,postgres-meta
 
       - uses: actions/setup-node@v7
@@ -96,10 +108,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Attribution end-to-end test
+      - name: Run the end-to-end test
         run: |
           eval "$(supabase status -o env)"
-          # The suite skips itself without these; fail instead of passing empty.
-          test -n "$API_URL" && test -n "$SERVICE_ROLE_KEY"
+          # The suite skips itself without these. `${VAR:?}` aborts the step
+          # when one is empty (a failed `test -n ... &&` chain does not).
+          : "${API_URL:?supabase status gave no API_URL}" "${SERVICE_ROLE_KEY:?supabase status gave no SERVICE_ROLE_KEY}"
           SUPABASE_E2E_URL="$API_URL" SUPABASE_E2E_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
-            npx vitest run src/app/api/whatsapp/webhook/attribution.e2e.test.ts
+            npx vitest run --reporter=verbose src/app/api/whatsapp/webhook/attribution.e2e.test.ts
