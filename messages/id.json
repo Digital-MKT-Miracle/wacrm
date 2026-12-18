@@ -2024,7 +2024,8 @@
       "inbox": "Kotak masuk",
       "members": "Anggota tim",
       "api": "API key",
-      "branches": "Cabang"
+      "branches": "Cabang",
+      "campaign-codes": "Kode kampanye"
     },
     "groups": {
       "account": "Akun",
@@ -2602,6 +2603,10 @@
       "askEmail": "Terima kasih {name}! Apa email kerja Anda?",
       "askCompany": "Hampir selesai — apa nama perusahaan Anda?",
       "handoffNote": "Lead baru — nama={name}, email={email}, perusahaan={company}."
+    },
+    "source_question": {
+      "name": "Pertanyaan sumber",
+      "description": "Tanyakan ke setiap chat baru yang sumbernya belum diketahui dari mana mereka tahu promo, lalu simpan jawabannya di chat."
     }
   },
   "LibErrors": {
@@ -3134,6 +3139,60 @@
       "noBranch": "Tanpa cabang",
       "noData": "Tidak ada pesan pelanggan dalam periode ini.",
       "footnote": "Diukur dari pesan pelanggan hingga balasan berikutnya oleh staf; balasan bot dan AI tidak dihitung. Waktu dihitung 24/7, bukan jam kerja. Ubah target di Pengaturan → Kotak masuk."
+    }
+  },
+  "TouchSource": {
+    "label": "Sumber",
+    "unknownSource": "Sumber tidak diketahui",
+    "updateFailed": "Gagal memperbarui sumber.",
+    "level": {
+      "meta_referral": "Iklan Meta (referral)",
+      "code": "Kode kampanye",
+      "time_match": "Klik tautan",
+      "self_reported": "Jawaban pasien",
+      "unknown": "Tidak diketahui"
+    },
+    "channel": {
+      "meta_ctwa": "Iklan Meta",
+      "meta_form": "Formulir Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Organik",
+      "walk_in": "Datang langsung",
+      "referral": "Teman / keluarga",
+      "other": "Lainnya"
+    }
+  },
+  "CampaignCodes": {
+    "title": "Kode kampanye",
+    "description": "Kode yang diketik pasien di pesan pertama, misalnya PROMO-BPN. Setiap chat yang memuat kode akan dikaitkan ke kampanyenya.",
+    "listTitle": "Kode",
+    "listDesc": "Disimpan dalam huruf besar tanpa '#'.",
+    "empty": "Belum ada kode kampanye.",
+    "code": "Kode",
+    "channelLabel": "Kanal",
+    "branch": "Cabang",
+    "allBranches": "Semua cabang",
+    "campaignName": "Nama kampanye",
+    "codeHint": "Minimal 3 karakter, misalnya PROMO-BPN.",
+    "willSave": "Akan disimpan sebagai {code}",
+    "add": "Tambah kode",
+    "duplicateCode": "Kode itu sudah ada.",
+    "saveFailed": "Gagal menyimpan. Coba lagi.",
+    "deleteConfirm": "Hapus kode ini? Chat yang sudah tercatat tetap ada, tetapi tidak lagi terhubung ke kode.",
+    "delete": "Hapus {code}",
+    "channel": {
+      "meta": "Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Organik",
+      "other": "Lainnya"
     }
   }
 }

@@ -2024,7 +2024,8 @@
       "inbox": "Bandeja de entrada",
       "members": "Miembros del equipo",
       "api": "Claves de API",
-      "branches": "Sucursales"
+      "branches": "Sucursales",
+      "campaign-codes": "Códigos de campaña"
     },
     "groups": {
       "account": "Cuenta",
@@ -2602,6 +2603,10 @@
       "askEmail": "¡Gracias, {name}! ¿Cuál es tu email de trabajo?",
       "askCompany": "Casi terminamos: ¿cómo se llama tu empresa?",
       "handoffNote": "Nuevo lead: nombre={name}, email={email}, empresa={company}."
+    },
+    "source_question": {
+      "name": "Pregunta de origen",
+      "description": "Pregunta a cada chat nuevo sin origen conocido dónde conoció la promoción y guarda la respuesta en el chat."
     }
   },
   "LibErrors": {
@@ -3134,6 +3139,60 @@
       "noBranch": "Sin sucursal",
       "noData": "No hay mensajes de clientes en este periodo.",
       "footnote": "Se mide desde el mensaje del cliente hasta la siguiente respuesta de una persona; no cuentan las respuestas de bot ni de IA. Tiempos 24/7, no en horario laboral. Cambia el objetivo en Ajustes → Bandeja."
+    }
+  },
+  "TouchSource": {
+    "label": "Origen",
+    "unknownSource": "Origen desconocido",
+    "updateFailed": "No se pudo actualizar el origen.",
+    "level": {
+      "meta_referral": "Anuncio de Meta (referencia)",
+      "code": "Código de campaña",
+      "time_match": "Clic en enlace",
+      "self_reported": "Indicado por el cliente",
+      "unknown": "Desconocido"
+    },
+    "channel": {
+      "meta_ctwa": "Anuncio de Meta",
+      "meta_form": "Formulario de Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Orgánico",
+      "walk_in": "Visita directa",
+      "referral": "Amigo / familia",
+      "other": "Otro"
+    }
+  },
+  "CampaignCodes": {
+    "title": "Códigos de campaña",
+    "description": "Códigos que los pacientes escriben en su primer mensaje, como PROMO-BPN. Cada chat que contenga uno se atribuye a su campaña.",
+    "listTitle": "Códigos",
+    "listDesc": "Se guardan en mayúsculas y sin '#'.",
+    "empty": "Aún no hay códigos de campaña.",
+    "code": "Código",
+    "channelLabel": "Canal",
+    "branch": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "campaignName": "Nombre de la campaña",
+    "codeHint": "Al menos 3 caracteres, por ejemplo PROMO-BPN.",
+    "willSave": "Se guardará como {code}",
+    "add": "Añadir código",
+    "duplicateCode": "Ese código ya existe.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "deleteConfirm": "¿Eliminar este código? Los chats ya atribuidos se conservan, pero pierden el vínculo con el código.",
+    "delete": "Eliminar {code}",
+    "channel": {
+      "meta": "Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Orgánico",
+      "other": "Otro"
     }
   }
 }

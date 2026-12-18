@@ -2024,7 +2024,8 @@
       "inbox": "Inbox",
       "members": "Team members",
       "api": "API keys",
-      "branches": "Branches"
+      "branches": "Branches",
+      "campaign-codes": "Campaign codes"
     },
     "groups": {
       "account": "Account",
@@ -2602,6 +2603,10 @@
       "askEmail": "Thanks {name}! What's your work email?",
       "askCompany": "Almost done — what's your company name?",
       "handoffNote": "New lead — name={name}, email={email}, company={company}."
+    },
+    "source_question": {
+      "name": "Source question",
+      "description": "Ask every new chat with an unknown source where they heard about the promo, and save the answer on the chat."
     }
   },
   "LibErrors": {
@@ -3134,6 +3139,60 @@
       "noBranch": "No branch",
       "noData": "No customer messages in this period.",
       "footnote": "Measured from a customer's message to the next reply by a person; bot and AI replies are not counted. Times are 24/7, not business hours. Change the target in Settings → Inbox."
+    }
+  },
+  "TouchSource": {
+    "label": "Source",
+    "unknownSource": "Unknown source",
+    "updateFailed": "Could not update the source.",
+    "level": {
+      "meta_referral": "Meta ad (referral)",
+      "code": "Campaign code",
+      "time_match": "Link click",
+      "self_reported": "Self-reported",
+      "unknown": "Unknown"
+    },
+    "channel": {
+      "meta_ctwa": "Meta ad",
+      "meta_form": "Meta form",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Organic",
+      "walk_in": "Walk-in",
+      "referral": "Friend / family",
+      "other": "Other"
+    }
+  },
+  "CampaignCodes": {
+    "title": "Campaign codes",
+    "description": "Codes patients type in their first message, such as PROMO-BPN. Each chat that contains one is attributed to its campaign.",
+    "listTitle": "Codes",
+    "listDesc": "Stored in upper case without '#'.",
+    "empty": "No campaign codes yet.",
+    "code": "Code",
+    "channelLabel": "Channel",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "campaignName": "Campaign name",
+    "codeHint": "At least 3 characters, for example PROMO-BPN.",
+    "willSave": "Will be saved as {code}",
+    "add": "Add code",
+    "duplicateCode": "That code already exists.",
+    "saveFailed": "Could not save. Try again.",
+    "deleteConfirm": "Delete this code? Chats already attributed keep their touch but lose the link to the code.",
+    "delete": "Delete {code}",
+    "channel": {
+      "meta": "Meta",
+      "google": "Google",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "linktree": "Linktree",
+      "kol": "Influencer",
+      "organic": "Organic",
+      "other": "Other"
     }
   }
 }

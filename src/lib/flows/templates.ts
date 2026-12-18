@@ -298,6 +298,55 @@ const LEAD_CAPTURE: FlowTemplate = {
 };
 
 // ============================================================
+// 4. Source question — clinic pack 5.1. Asked on every new chat whose
+//    source is unknown; the answer is saved on the chat's touch.
+//    reply_id `source:<channel>` is what source-question.ts reads, so
+//    each row maps to a conversation_touches.source_channel value.
+//    The customer-facing text is the pack's Indonesian wording.
+// ============================================================
+const SOURCE_ROWS: Array<[title: string, channel: string]> = [
+  // No ad referral reached us, so an Instagram answer is counted as organic.
+  ["Instagram", "organic"],
+  ["TikTok", "tiktok"],
+  ["Google", "google"],
+  ["YouTube", "youtube"],
+  ["Teman / keluarga", "referral"],
+  ["Influencer", "kol"],
+  ["Lainnya", "other"],
+];
+
+const SOURCE_QUESTION: FlowTemplate = {
+  slug: "source_question",
+  name: t("source_question.name"),
+  description: t("source_question.description"),
+  icon: "HelpCircle",
+  trigger_type: "first_inbound_message",
+  trigger_config: { unknown_source: true },
+  entry_node_id: "start",
+  nodes: [
+    { node_key: "start", node_type: "start", config: { next_node_key: "ask" } },
+    {
+      node_key: "ask",
+      node_type: "send_list",
+      config: {
+        text: "Boleh tahu Kakak tahu promo ini dari mana?",
+        button_label: "Pilih jawaban",
+        sections: [
+          {
+            rows: SOURCE_ROWS.map(([title, channel]) => ({
+              reply_id: `source:${channel}`,
+              title,
+              next_node_key: "end",
+            })),
+          },
+        ],
+      } as SendListNodeConfig,
+    },
+    { node_key: "end", node_type: "end", config: {} },
+  ],
+};
+
+// ============================================================
 // Registry
 // ============================================================
 
@@ -305,6 +354,7 @@ const TEMPLATES: Record<string, FlowTemplate> = {
   welcome_menu: WELCOME_MENU,
   faq_bot: FAQ_BOT,
   lead_capture: LEAD_CAPTURE,
+  source_question: SOURCE_QUESTION,
 };
 
 export function getFlowTemplate(slug: string): FlowTemplate | null {

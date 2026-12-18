@@ -73,35 +73,26 @@ export function parseReferral(raw: unknown): ContactReferralSource | null {
   return Object.keys(referral).length > 0 ? referral : null
 }
 
-export function referralReceivedAt(metaTimestamp: unknown, now = new Date()): string {
-  const seconds = Number(metaTimestamp)
-  const received = new Date(seconds * 1000)
-  if (!Number.isFinite(seconds) || seconds <= 0 || Number.isNaN(received.getTime())) {
-    return now.toISOString()
-  }
-  return received.toISOString()
-}
-
-export async function captureReferralSource(
+/**
+ * Opens a meta_referral touch on the conversation via the
+ * record_meta_referral RPC (service role only). The RPC is the single
+ * writer of contacts.referral_source / last_referral_source.
+ */
+export async function recordMetaReferral(
   db: SupabaseClient,
-  contactId: string,
-  raw: unknown,
-  metaTimestamp: unknown
-): Promise<boolean> {
+  conversationId: string,
+  raw: unknown
+): Promise<string | null> {
   const referral = parseReferral(raw)
-  if (!referral) return false
-  const receivedAt = referralReceivedAt(metaTimestamp)
+  if (!referral) return null
 
-  const { data, error } = await db
-    .from('contacts')
-    .update({ referral_source: referral, referral_received_at: receivedAt })
-    .eq('id', contactId)
-    .is('referral_source', null)
-    .select('id')
-
+  const { data, error } = await db.rpc('record_meta_referral', {
+    p_conversation_id: conversationId,
+    p_referral: referral,
+  })
   if (error) {
-    console.error('[webhook] referral source capture failed:', error.message)
-    return false
+    console.error('[webhook] record_meta_referral failed:', error.message)
+    return null
   }
-  return Array.isArray(data) && data.length > 0
+  return (data as string | null) ?? null
 }
