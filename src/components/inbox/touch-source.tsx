@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -24,6 +25,7 @@ export const SOURCE_CHANNELS = [
   "google",
   "youtube",
   "tiktok",
+  "instagram",
   "linktree",
   "kol",
   "organic",
@@ -122,6 +124,8 @@ export function TouchSource({
         <ChevronDown className="h-3 w-3" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-80 min-w-56 overflow-y-auto border-border bg-popover">
+        {/* base-ui throws when a GroupLabel renders outside a Menu.Group. */}
+        <DropdownMenuGroup>
         <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
           {t(`level.${touch.source_level}`)}
           {code ? ` · ${code}` : ""}
@@ -137,6 +141,7 @@ export function TouchSource({
             {c === touch.source_channel && <Check className="ml-2 h-3 w-3" />}
           </DropdownMenuItem>
         ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

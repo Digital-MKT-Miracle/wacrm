@@ -14,7 +14,7 @@ import { SettingsPanelHead } from "./settings-panel-head";
 import { normalizeCampaignCode } from "@/lib/branches";
 
 /** campaign_codes.channel values (CHECK constraint). */
-const CODE_CHANNELS = ["meta", "google", "youtube", "tiktok", "linktree", "kol", "organic", "other"] as const;
+const CODE_CHANNELS = ["meta", "google", "youtube", "tiktok", "instagram", "linktree", "kol", "organic", "other"] as const;
 
 interface CampaignCode {
   id: string;
