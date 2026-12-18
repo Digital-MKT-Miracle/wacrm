@@ -305,8 +305,7 @@ const LEAD_CAPTURE: FlowTemplate = {
 //    The customer-facing text is the pack's Indonesian wording.
 // ============================================================
 const SOURCE_ROWS: Array<[title: string, channel: string]> = [
-  // No ad referral reached us, so an Instagram answer is counted as organic.
-  ["Instagram", "organic"],
+  ["Instagram", "instagram"],
   ["TikTok", "tiktok"],
   ["Google", "google"],
   ["YouTube", "youtube"],
