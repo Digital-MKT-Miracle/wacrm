@@ -347,6 +347,183 @@ const SOURCE_QUESTION: FlowTemplate = {
 };
 
 // ============================================================
+// 5. Miracle new chat — every new chat touch. Unknown source (the
+//    customer deleted the ad wording) → source question; then treatment
+//    interest (saved as a contact tag) → branch (skipped when the chat
+//    already has one) → hand-off to that branch's CRO, online first and
+//    fewest open chats. Branch rows use the account's branch codes
+//    (Settings → Cabang); corporate / JKT-ALL are left out on purpose.
+// ============================================================
+const TREATMENT_ROWS: Array<[title: string, description?: string]> = [
+  ["Acne & facial"],
+  ["Laser & pigmentasi"],
+  ["Botox & filler", "Anti-aging"],
+  ["Body contouring"],
+  ["Hair removal"],
+  ["Skin booster"],
+  ["Konsultasi dokter"],
+  ["Lainnya"],
+];
+
+const REGIONS: Array<{
+  key: string;
+  title: string;
+  branches: Array<[title: string, code: string]>;
+}> = [
+  {
+    key: "jkt",
+    title: "Jakarta",
+    branches: [
+      ["Kelapa Gading", "jkt-kg"],
+      ["Kota Kasablanka", "jkt-kk"],
+      ["Taman Anggrek", "JKT-MTA"],
+    ],
+  },
+  {
+    key: "sby",
+    title: "Surabaya",
+    branches: [
+      ["Citraland", "SBY-CL"],
+      ["Kertajaya", "SBY-KI"],
+      ["Thamrin", "SBY-THAMRIN"],
+      ["Tunjungan Plaza", "sby-tp"],
+    ],
+  },
+  {
+    key: "other",
+    title: "Kota lain",
+    branches: [
+      ["Balikpapan", "BPN"],
+      ["Denpasar", "rn"],
+      ["Makassar", "UPG"],
+      ["Malang", "MLG"],
+      ["Manado", "mnd"],
+      ["Medan", "MDN"],
+      ["Semarang", "SMG"],
+      ["Yogyakarta", "ygk"],
+    ],
+  },
+];
+
+const MIRACLE_NEW_CHAT: FlowTemplate = {
+  slug: "miracle_new_chat",
+  name: t("miracle_new_chat.name"),
+  description: t("miracle_new_chat.description"),
+  icon: "UserPlus",
+  trigger_type: "first_inbound_message",
+  trigger_config: { new_touch: true },
+  entry_node_id: "start",
+  nodes: [
+    { node_key: "start", node_type: "start", config: { next_node_key: "check_source" } },
+    {
+      node_key: "check_source",
+      node_type: "condition",
+      config: {
+        subject: "var",
+        subject_key: "source_level",
+        operator: "equals",
+        value: "unknown",
+        true_next: "ask_source",
+        false_next: "ask_treatment",
+      } as ConditionNodeConfig,
+    },
+    {
+      node_key: "ask_source",
+      node_type: "send_list",
+      config: {
+        text: "Halo Kak, terima kasih sudah menghubungi Miracle! Boleh tahu Kakak tahu promo ini dari mana?",
+        button_label: "Pilih jawaban",
+        sections: [
+          {
+            rows: SOURCE_ROWS.map(([title, channel]) => ({
+              reply_id: `source:${channel}`,
+              title,
+              next_node_key: "ask_treatment",
+            })),
+          },
+        ],
+      } as SendListNodeConfig,
+    },
+    {
+      node_key: "ask_treatment",
+      node_type: "send_list",
+      config: {
+        text: "Kakak tertarik dengan perawatan apa?",
+        button_label: "Pilih perawatan",
+        sections: [
+          {
+            rows: TREATMENT_ROWS.map(([title, description]) => ({
+              reply_id: `tag:Minat: ${title}`,
+              title,
+              ...(description ? { description } : {}),
+              next_node_key: "check_branch",
+            })),
+          },
+        ],
+      } as SendListNodeConfig,
+    },
+    {
+      node_key: "check_branch",
+      node_type: "condition",
+      config: {
+        subject: "var",
+        subject_key: "branch_code",
+        operator: "present",
+        true_next: "thanks",
+        false_next: "ask_region",
+      } as ConditionNodeConfig,
+    },
+    {
+      node_key: "ask_region",
+      node_type: "send_buttons",
+      config: {
+        text: "Kakak ingin datang ke klinik Miracle di kota mana?",
+        buttons: REGIONS.map((r) => ({
+          reply_id: `region:${r.key}`,
+          title: r.title,
+          next_node_key: `ask_branch_${r.key}`,
+        })),
+      } as SendButtonsNodeConfig,
+    },
+    ...REGIONS.map(
+      (r): FlowTemplateNode => ({
+        node_key: `ask_branch_${r.key}`,
+        node_type: "send_list",
+        config: {
+          text: "Pilih cabang Miracle terdekat:",
+          button_label: "Pilih cabang",
+          sections: [
+            {
+              rows: r.branches.map(([title, code]) => ({
+                reply_id: `branch:${code}`,
+                title,
+                next_node_key: "thanks",
+              })),
+            },
+          ],
+        } as SendListNodeConfig,
+      }),
+    ),
+    {
+      node_key: "thanks",
+      node_type: "send_message",
+      config: {
+        text: "Terima kasih Kak! CRO Miracle akan segera membalas chat Kakak di sini.",
+        next_node_key: "handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "handoff",
+      node_type: "handoff",
+      config: {
+        assign_to_branch: true,
+        note: "Chat baru — diserahkan ke CRO cabang.",
+      } as HandoffNodeConfig,
+    },
+  ],
+};
+
+// ============================================================
 // Registry
 // ============================================================
 
@@ -355,6 +532,7 @@ const TEMPLATES: Record<string, FlowTemplate> = {
   faq_bot: FAQ_BOT,
   lead_capture: LEAD_CAPTURE,
   source_question: SOURCE_QUESTION,
+  miracle_new_chat: MIRACLE_NEW_CHAT,
 };
 
 export function getFlowTemplate(slug: string): FlowTemplate | null {

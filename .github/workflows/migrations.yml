@@ -88,7 +88,7 @@ jobs:
   # no-op ("already running") once `db start` has run, which left auth and
   # the REST API down in the job above.
   e2e:
-    name: Attribution end-to-end test
+    name: Attribution and flow end-to-end tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -115,4 +115,4 @@ jobs:
           # when one is empty (a failed `test -n ... &&` chain does not).
           : "${API_URL:?supabase status gave no API_URL}" "${SERVICE_ROLE_KEY:?supabase status gave no SERVICE_ROLE_KEY}"
           SUPABASE_E2E_URL="$API_URL" SUPABASE_E2E_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
-            npx vitest run --reporter=verbose src/app/api/whatsapp/webhook/attribution.e2e.test.ts
+            npx vitest run --reporter=verbose src/app/api/whatsapp/webhook/attribution.e2e.test.ts src/app/api/whatsapp/webhook/miracle-flow.e2e.test.ts

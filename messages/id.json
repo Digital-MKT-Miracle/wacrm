@@ -2607,6 +2607,10 @@
     "source_question": {
       "name": "Pertanyaan sumber",
       "description": "Tanyakan ke setiap chat baru yang sumbernya belum diketahui dari mana mereka tahu promo, lalu simpan jawabannya di chat."
+    },
+    "miracle_new_chat": {
+      "name": "Chat baru Miracle",
+      "description": "Setiap chat baru: tanyakan sumber jika teks iklan terhapus, lalu minat perawatan dan cabang, lalu serahkan ke CRO cabang itu yang paling sedikit chat terbukanya."
     }
   },
   "LibErrors": {

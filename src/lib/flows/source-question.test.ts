@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createFakeDb } from "./fake-db.test-helper";
-import { isNewUnknownTouch, saveSelfReportedSource } from "./source-question";
+import { isNewUnknownTouch, saveSelfReportedSource, seedConversationVars } from "./source-question";
 
 function setup(level: string, firstInboundAt: string | null, messageAt = "2026-12-18T03:00:00Z") {
   const tables = {
@@ -28,6 +28,27 @@ describe("isNewUnknownTouch", () => {
   it("is false when the touch already has a source", async () => {
     const { db } = setup("code", "2026-12-18T03:00:00+00:00");
     expect(await isNewUnknownTouch(db, "cv-1", "wamid.1")).toBe(false);
+  });
+
+  it("with anySource, is true for a new touch whatever its source", async () => {
+    const { db } = setup("code", "2026-12-18T03:00:00+00:00");
+    expect(await isNewUnknownTouch(db, "cv-1", "wamid.1", true)).toBe(true);
+  });
+});
+
+describe("seedConversationVars", () => {
+  it("exposes the touch source and the chat's branch code", async () => {
+    const db = createFakeDb({
+      conversations: [{ id: "cv-1", current_touch_id: "t-1", branch_id: "b-1" }],
+      conversation_touches: [{ id: "t-1", source_level: "code" }],
+      branches: [{ id: "b-1", code: "ygk" }],
+    }) as unknown as SupabaseClient;
+    expect(await seedConversationVars(db, "cv-1")).toEqual({ source_level: "code", branch_code: "ygk" });
+  });
+
+  it("leaves branch_code out when the chat has no branch", async () => {
+    const { db } = setup("unknown", null);
+    expect(await seedConversationVars(db, "cv-1")).toEqual({ source_level: "unknown" });
   });
 });
 

@@ -2607,6 +2607,10 @@
     "source_question": {
       "name": "Pregunta de origen",
       "description": "Pregunta a cada chat nuevo sin origen conocido dónde conoció la promoción y guarda la respuesta en el chat."
+    },
+    "miracle_new_chat": {
+      "name": "Nuevo chat Miracle",
+      "description": "Cada chat nuevo: pregunta el origen si se borró el texto del anuncio, luego el tratamiento de interés y la sucursal, y lo pasa al CRO menos ocupado de esa sucursal."
     }
   },
   "LibErrors": {

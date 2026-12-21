@@ -2607,6 +2607,10 @@
     "source_question": {
       "name": "Pergunta de origem",
       "description": "Pergunta a cada novo chat sem origem conhecida onde soube da promoção e guarda a resposta no chat."
+    },
+    "miracle_new_chat": {
+      "name": "Novo chat Miracle",
+      "description": "Cada novo chat: pergunta a origem se o texto do anúncio foi apagado, depois o tratamento de interesse e a filial, e passa ao CRO menos ocupado dessa filial."
     }
   },
   "LibErrors": {

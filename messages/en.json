@@ -2607,6 +2607,10 @@
     "source_question": {
       "name": "Source question",
       "description": "Ask every new chat with an unknown source where they heard about the promo, and save the answer on the chat."
+    },
+    "miracle_new_chat": {
+      "name": "Miracle new chat",
+      "description": "Every new chat: ask the source if the ad wording was deleted, then treatment interest and branch, then hand off to the least busy CRO of that branch."
     }
   },
   "LibErrors": {

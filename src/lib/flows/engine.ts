@@ -51,6 +51,7 @@ import {
   type FlowNodeRow,
   type FlowRow,
   type FlowRunRow,
+  type HandoffNodeConfig,
   type ParsedInbound,
   type SendButtonsNodeConfig,
   type SendListNodeConfig,
@@ -62,7 +63,12 @@ import {
   AUTO_ADVANCING_NODE_TYPES,
   MAX_NODES_PER_ADVANCE,
 } from "./types";
-import { isNewUnknownTouch, saveSelfReportedSource } from "./source-question";
+import {
+  applyReplyEffects,
+  isNewUnknownTouch,
+  seedConversationVars,
+} from "./source-question";
+import { findBranchAgent } from "./branch-routing";
 
 // ============================================================
 // Pure helpers — extracted so engine.test.ts can exercise them
@@ -379,6 +385,7 @@ async function findEntryFlow(
 
   const typed = flows as FlowRow[];
   let newUnknownTouch: boolean | undefined;
+  let newTouch: boolean | undefined;
   for (const flow of typed) {
     if (flow.trigger_type === "keyword") {
       const cfg = flow.trigger_config as KeywordTriggerConfig;
@@ -397,6 +404,19 @@ async function findEntryFlow(
         message.meta_message_id,
       );
       if (newUnknownTouch) return flow;
+    } else if (
+      flow.trigger_type === "first_inbound_message" &&
+      (flow.trigger_config as { new_touch?: boolean }).new_touch === true
+    ) {
+      // Every new conversation touch, whatever its source; the flow
+      // branches on the seeded `source_level` / `branch_code` vars.
+      newTouch ??= await isNewUnknownTouch(
+        db,
+        conversationId,
+        message.meta_message_id,
+        true,
+      );
+      if (newTouch) return flow;
     } else if (flow.trigger_type === "first_inbound_message" && isFirstInbound) {
       // Also reachable by a tap now: a broadcast template with a
       // quick-reply button can genuinely be what prompts a contact's
@@ -512,12 +532,16 @@ async function executeHandoff(
   run: FlowRunRow,
   node: FlowNodeRow,
 ): Promise<void> {
-  const cfg = node.config as { assign_to?: string; note?: string };
+  const cfg = node.config as HandoffNodeConfig;
   const convUpdate: Record<string, unknown> = {
     status: "pending",
     updated_at: new Date().toISOString(),
   };
-  if (cfg.assign_to) convUpdate.assigned_agent_id = cfg.assign_to;
+  const assignTo =
+    cfg.assign_to_branch && run.conversation_id
+      ? ((await findBranchAgent(db, run.conversation_id)) ?? cfg.assign_to)
+      : cfg.assign_to;
+  if (assignTo) convUpdate.assigned_agent_id = assignTo;
   if (run.conversation_id) {
     await db
       .from("conversations")
@@ -526,7 +550,7 @@ async function executeHandoff(
   }
   await logEvent(db, run.id, "handoff", node.node_key, {
     note: cfg.note ?? null,
-    assigned_to: cfg.assign_to ?? null,
+    assigned_to: assignTo ?? null,
   });
   await endRun(db, run.id, "handed_off", "handoff_node");
 }
@@ -1142,7 +1166,7 @@ async function handleReplyForActiveRun(
       return lostReplyRace(db, run, currentNode.node_key);
     }
     if (message.kind === "interactive_reply" && run.conversation_id) {
-      await saveSelfReportedSource(db, run.conversation_id, message.reply_id);
+      await applyReplyEffects(db, run, message.reply_id);
     }
     const outcome = await advanceFromNodeKey(db, run, matched, nodes);
     return {
@@ -1296,6 +1320,9 @@ async function startNewRun(
       conversation_id: input.conversationId,
       status: "active",
       current_node_key: flow.entry_node_id,
+      vars: input.conversationId
+        ? await seedConversationVars(db, input.conversationId)
+        : {},
     })
     .select("*")
     .maybeSingle();

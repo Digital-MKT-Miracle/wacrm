@@ -105,6 +105,11 @@ export interface HandoffNodeConfig {
    * node fires. Leave unset to flip the status without assignment.
    */
   assign_to?: string;
+  /**
+   * Assign to a member of the chat's branch (online first, then fewest
+   * open chats). Falls back to `assign_to` when no branch member exists.
+   */
+  assign_to_branch?: boolean;
 }
 
 /**
