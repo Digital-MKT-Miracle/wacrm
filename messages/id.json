@@ -181,8 +181,8 @@
         "medianReplyInfo": "Waktu umum dari pesan pelanggan pertama yang belum dibalas hingga balasan dari rekan tim. Balasan AI dan otomatisasi tidak dihitung.",
         "resolved": "Terselesaikan",
         "resolvedInfo": "Percakapan yang ditutup dalam periode ini.",
-        "dealsWon": "Deal dimenangkan",
-        "dealsWonInfo": "Deal yang dipindah ke menang dalam periode ini, beserta total nilainya.",
+        "dealsWon": "Jadi pasien",
+        "dealsWonInfo": "Deal yang ditandai Jadi Pasien dalam periode ini, beserta total nilainya.",
         "readRate": "Tingkat baca broadcast",
         "readRateInfo": "Pesan dibaca dibagi pesan terkirim, untuk broadcast yang dikirim dalam periode ini.",
         "readOfDelivered": "{read} dibaca dari {delivered} terkirim",
@@ -242,8 +242,8 @@
         "choosePipeline": "Pilih pipeline",
         "deals": "{count, plural, other {# deal}}",
         "open": "Terbuka",
-        "winRate": "Tingkat menang",
-        "avgToWin": "Rata-rata waktu hingga menang",
+        "winRate": "Tingkat jadi pasien",
+        "avgToWin": "Rata-rata waktu hingga jadi pasien",
         "days": "{count, plural, other {# hari}}",
         "none": "—",
         "idle": "{count, plural, other {# deal terbuka}} tidak ada aktivitas selama 7+ hari",
@@ -804,7 +804,7 @@
       "newPipeline": "Pipeline Baru",
       "pipelineName": "Nama Pipeline",
       "pipelineNamePlaceholder": "mis. Penjualan Korporat",
-      "defaultStagesDesc": "Tahap bawaan (Lead Baru → Menang) akan dibuat otomatis.",
+      "defaultStagesDesc": "Tahap bawaan (Lead Baru → Jadi Pasien) akan dibuat otomatis.",
       "cancel": "Batal",
       "creating": "Membuat...",
       "createPipelineBtn": "Buat Pipeline",
@@ -819,7 +819,7 @@
         "qualified": "Memenuhi Syarat",
         "proposalSent": "Penawaran Terkirim",
         "negotiation": "Negosiasi",
-        "won": "Menang"
+        "won": "Jadi Pasien"
       }
     },
     "board": {
@@ -828,8 +828,8 @@
     },
     "card": {
       "noContact": "Tanpa kontak",
-      "won": "Menang",
-      "lost": "Kalah"
+      "won": "Jadi Pasien",
+      "lost": "Batal"
     },
     "form": {
       "editDeal": "Edit Deal",
@@ -849,8 +849,8 @@
       "notes": "Catatan",
       "notesPlaceholder": "Tambahkan catatan...",
       "status": "Status",
-      "markAsWon": "Tandai Menang",
-      "markAsLost": "Tandai Kalah",
+      "markAsWon": "Tandai Jadi Pasien",
+      "markAsLost": "Tandai Batal",
       "reopenDeal": "Buka kembali deal",
       "cancel": "Batal",
       "saving": "Menyimpan...",
@@ -868,8 +868,8 @@
       "toastUpdated": "Deal diperbarui",
       "toastCreated": "Deal dibuat",
       "toastFailedStatus": "Status deal gagal diperbarui",
-      "toastMarkedWon": "Ditandai menang",
-      "toastMarkedLost": "Ditandai kalah",
+      "toastMarkedWon": "Ditandai jadi pasien",
+      "toastMarkedLost": "Ditandai batal",
       "toastReopened": "Deal dibuka kembali",
       "toastFailedDelete": "Deal gagal dihapus",
       "toastDeleted": "Deal dihapus"
@@ -901,17 +901,17 @@
     },
     "analytics": {
       "totalDeals": "Total Deal",
-      "totalDealsTooltip": "Jumlah semua deal di pipeline ini yang tidak ditandai Kalah. Deal yang Menang tetap dihitung.",
+      "totalDealsTooltip": "Jumlah semua deal di pipeline ini yang tidak ditandai Batal. Deal yang Jadi Pasien tetap dihitung.",
       "pipelineValue": "Nilai Pipeline",
-      "pipelineValueTooltip": "Jumlah nilai semua deal di pipeline ini, tidak termasuk deal yang ditandai Kalah.",
+      "pipelineValueTooltip": "Jumlah nilai semua deal di pipeline ini, tidak termasuk deal yang ditandai Batal.",
       "avgDealSize": "Rata-rata Nilai Deal",
-      "avgDealSizeTooltip": "Nilai Pipeline dibagi Total Deal — rata-rata nilai satu deal yang tidak kalah.",
+      "avgDealSizeTooltip": "Nilai Pipeline dibagi Total Deal — rata-rata nilai satu deal yang tidak batal.",
       "weightedValue": "Nilai Tertimbang",
-      "weightedValueTooltip": "Perkiraan pendapatan: nilai setiap deal terbuka × probabilitas tahapnya. Tahap pertama ≈ 10%, tahap berikutnya naik hingga 90%, Menang = 100%. Deal yang kalah tidak dihitung.",
-      "wonThisMonth": "Menang Bulan Ini",
-      "wonThisMonthTooltip": "Deal yang ditandai Menang sejak tanggal 1 bulan ini.",
-      "lostThisMonth": "Kalah Bulan Ini",
-      "lostThisMonthTooltip": "Deal yang ditandai Kalah sejak tanggal 1 bulan ini.",
+      "weightedValueTooltip": "Perkiraan pendapatan: nilai setiap deal terbuka × probabilitas tahapnya. Tahap pertama ≈ 10%, tahap berikutnya naik hingga 90%, Jadi Pasien = 100%. Deal yang batal tidak dihitung.",
+      "wonThisMonth": "Jadi Pasien Bulan Ini",
+      "wonThisMonthTooltip": "Deal yang ditandai Jadi Pasien sejak tanggal 1 bulan ini.",
+      "lostThisMonth": "Batal Bulan Ini",
+      "lostThisMonthTooltip": "Deal yang ditandai Batal sejak tanggal 1 bulan ini.",
       "howCalculated": "Cara menghitung {label}"
     }
   },
