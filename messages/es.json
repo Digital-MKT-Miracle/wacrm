@@ -1627,7 +1627,7 @@
       "opMissing": "falta",
       "modeAdd": "Agregar",
       "modeRemove": "Quitar",
-      "tagPicked": "{mode} etiqueta {tag}…",
+      "tagPicked": "{mode} etiqueta {tag}",
       "tagNone": "{mode} etiqueta (ninguna elegida)"
     },
     "header": {

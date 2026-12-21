@@ -1627,7 +1627,7 @@
       "opMissing": "ausente",
       "modeAdd": "Adicionar",
       "modeRemove": "Remover",
-      "tagPicked": "{mode} tag {tag}…",
+      "tagPicked": "{mode} tag {tag}",
       "tagNone": "{mode} tag (nenhuma escolhida)"
     },
     "header": {

@@ -1627,7 +1627,7 @@
       "opMissing": "tidak ada",
       "modeAdd": "Tambah",
       "modeRemove": "Hapus",
-      "tagPicked": "{mode} tag {tag}…",
+      "tagPicked": "{mode} tag {tag}",
       "tagNone": "{mode} tag (belum dipilih)"
     },
     "header": {

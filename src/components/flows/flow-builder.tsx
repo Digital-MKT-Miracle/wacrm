@@ -61,6 +61,7 @@ import {
 import { NodeConfigForm } from './forms/node-config-form';
 import { NodeKeySelect } from './forms/fields';
 import { IssueLine } from './validation-panel';
+import { useTagNames } from './use-account-tags';
 import { useFlowEditor, type BuilderState } from './flow-editor-state';
 
 // ============================================================
@@ -406,7 +407,8 @@ function NodeCard({
   const c = nodeColors(node.node_type);
   const hasError = issues.some((i) => i.severity === 'error');
   const tSummary = useTranslations('Flows.summary');
-  const preview = summarizeNode(node, tSummary);
+  const tagNames = useTagNames();
+  const preview = summarizeNode(node, tSummary, tagNames);
   return (
     <div
       ref={cardRef}
