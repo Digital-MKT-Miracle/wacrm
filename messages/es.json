@@ -2627,6 +2627,7 @@
       "timeout": "El proveedor de IA tardó demasiado en responder.",
       "unreachable": "No se pudo conectar con el proveedor de IA: {message}",
       "emptyResponse": "{provider} devolvió una respuesta vacía.",
+      "handoffNotice": "¡Gracias! Alguien de nuestro equipo te ayudará aquí en breve 🙏",
       "compatBaseUrlRequired": "La URL base de la API compatible con OpenAI es obligatoria.",
       "compatBaseUrlInvalid": "La URL base de la API compatible con OpenAI debe ser una URL válida.",
       "compatBaseUrlProtocol": "La URL base de la API compatible con OpenAI debe usar http:// o https://.",

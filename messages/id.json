@@ -2627,6 +2627,7 @@
       "timeout": "Penyedia AI terlalu lama merespons.",
       "unreachable": "Penyedia AI tidak dapat dihubungi: {message}",
       "emptyResponse": "{provider} mengembalikan respons kosong.",
+      "handoffNotice": "Baik Kak, CS kami akan segera membantu Kakak di sini ya 🙏",
       "compatBaseUrlRequired": "Base URL API kompatibel OpenAI wajib diisi.",
       "compatBaseUrlInvalid": "Base URL API kompatibel OpenAI harus berupa URL yang valid.",
       "compatBaseUrlProtocol": "Base URL API kompatibel OpenAI harus memakai http:// atau https://.",

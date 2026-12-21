@@ -2627,6 +2627,7 @@
       "timeout": "The AI provider took too long to respond.",
       "unreachable": "Could not reach the AI provider: {message}",
       "emptyResponse": "{provider} returned an empty response.",
+      "handoffNotice": "Thanks! One of our team will continue helping you here shortly 🙏",
       "compatBaseUrlRequired": "OpenAI-compatible API base URL is required.",
       "compatBaseUrlInvalid": "OpenAI-compatible API base URL must be a valid URL.",
       "compatBaseUrlProtocol": "OpenAI-compatible API base URL must use http:// or https://.",
