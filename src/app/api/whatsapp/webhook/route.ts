@@ -17,6 +17,7 @@ import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe'
 import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import { recordMetaReferral } from '@/lib/contacts/referral-source'
+import { tagPromoCode } from '@/lib/contacts/promo-code-tag'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -856,6 +857,18 @@ async function processMessage(
   // no active flows take the runner's early-exit "no_match" path
   // basically for free (one indexed SELECT for the active run).
   // ============================================================
+  // Ad chat: tag the promo code from the prefilled message ("... [US60]")
+  // before flows run, so it's on the contact whatever the flow does.
+  if (message.referral) {
+    await tagPromoCode(supabaseAdmin(), {
+      accountId,
+      contactId: contactRecord.id,
+      conversationId: conversation.id,
+      ownerUserId: configOwnerUserId,
+      text: contentText ?? message.text?.body,
+    })
+  }
+
   const flowResult = await dispatchInboundToFlows({
     accountId,
     userId: configOwnerUserId,
