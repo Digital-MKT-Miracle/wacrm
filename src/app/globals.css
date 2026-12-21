@@ -257,3 +257,8 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+/* Netlify injects a fixed "Powered by Netlify" badge iframe in the bottom-right
+   corner; it sits above drawers and covers their Save buttons. */
+#nl-badge-frame {
+  display: none !important;
+}
