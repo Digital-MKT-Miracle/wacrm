@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, ArrowRight } from 'lucide-react'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { buttonVariants } from '@/components/ui/button'
@@ -42,8 +42,9 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>
         <CardAction>
-          <Link href="/settings?tab=members" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          <Link href="/settings?tab=members" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground hover:text-foreground')}>
             {t('link')}
+            <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </CardAction>
       </CardHeader>
@@ -68,9 +69,9 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
                   <TableRow key={m.userId}>
                     <TableCell>
                       <div className="flex min-w-0 items-center gap-2">
-                        <Avatar size="sm">
+                        <Avatar>
                           {m.avatarUrl ? <AvatarImage src={m.avatarUrl} alt="" /> : null}
-                          <AvatarFallback className="text-[10px]">{initialsOf(name)}</AvatarFallback>
+                          <AvatarFallback className="text-xs">{initialsOf(name)}</AvatarFallback>
                           <AvatarBadge className={PRESENCE_CLASS[presence]} />
                         </Avatar>
                         <span className="truncate">{name}</span>

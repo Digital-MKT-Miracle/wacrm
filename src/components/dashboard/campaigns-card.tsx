@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, XCircle, ArrowRight } from 'lucide-react'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { buttonVariants } from '@/components/ui/button'
@@ -65,8 +65,9 @@ export function CampaignsCard({ data }: { data: DashboardOverview | null }) {
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>
         <CardAction>
-          <Link href="/broadcasts" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          <Link href="/broadcasts" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground hover:text-foreground')}>
             {t('link')}
+            <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </CardAction>
       </CardHeader>

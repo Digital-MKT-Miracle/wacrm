@@ -77,7 +77,7 @@
   "Dashboard": {
     "activityFeed": {
       "title": "Aktivitas terbaru",
-      "viewAll": "Lihat semua →",
+      "viewAll": "Lihat semua",
       "noActivity": "Belum ada aktivitas",
       "noActivityHint": "Aktivitas dari pesan, deal, broadcast, dan otomatisasi akan muncul di sini.",
       "showingOf": "Menampilkan {visible} dari {totalLoaded}{plus}",

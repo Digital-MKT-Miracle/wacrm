@@ -2,9 +2,10 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { AlertTriangle, GitBranch } from 'lucide-react'
+import { AlertTriangle, GitBranch, ArrowRight } from 'lucide-react'
 import { useFormatter, useTranslations } from 'next-intl'
 
+import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import {
   Card,
@@ -61,8 +62,9 @@ export function PipelineCard({
               </SelectContent>
             </Select>
           ) : (
-            <Link href="/pipelines" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            <Link href="/pipelines" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground hover:text-foreground')}>
               {t('link')}
+            <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           )}
         </CardAction>

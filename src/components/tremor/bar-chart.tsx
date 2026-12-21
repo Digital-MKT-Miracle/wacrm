@@ -78,6 +78,7 @@ const renderShape = (
   activeBar: any | undefined,
   activeLegend: string | undefined,
   layout: string,
+  dataEnd: boolean,
 ) => {
   const { fillOpacity, name, payload, value } = props
   let { x, width, y, height } = props
@@ -90,12 +91,26 @@ const renderShape = (
     width = Math.abs(width)
   }
 
+  // Stacked segments below the top one leave a 2px surface gap at their far end.
+  const GAP = 2
+  if (!dataEnd) {
+    if (layout === "horizontal" && height > GAP) {
+      y += GAP
+      height -= GAP
+    } else if (layout === "vertical" && width > GAP) {
+      width -= GAP
+    }
+  }
+  // Only the data end (top of a column, right of a row) is rounded; the baseline stays square.
+  const r = dataEnd ? Math.max(0, Math.min(4, width / 2, height / 2)) : 0
+  const d =
+    layout === "horizontal"
+      ? `M${x},${y + height}V${y + r}Q${x},${y} ${x + r},${y}H${x + width - r}Q${x + width},${y} ${x + width},${y + r}V${y + height}Z`
+      : `M${x},${y}H${x + width - r}Q${x + width},${y} ${x + width},${y + r}V${y + height - r}Q${x + width},${y + height} ${x + width - r},${y + height}H${x}Z`
+
   return (
-    <rect
-      x={x}
-      y={y}
-      width={width}
-      height={height}
+    <path
+      d={d}
       opacity={
         activeBar || (activeLegend && activeLegend !== name)
           ? deepEqual(activeBar, { ...payload, value })
@@ -855,7 +870,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 }
               />
             ) : null}
-            {categories.map((category) => (
+            {categories.map((category, categoryIndex) => (
               <Bar
                 className={cx(
                   getColorClassName(
@@ -872,7 +887,13 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 isAnimationActive={false}
                 fill=""
                 shape={(props: any) =>
-                  renderShape(props, activeBar, activeLegend, layout)
+                  renderShape(
+                    props,
+                    activeBar,
+                    activeLegend,
+                    layout,
+                    !stacked || categoryIndex === categories.length - 1,
+                  )
                 }
                 onClick={onBarClick}
               />

@@ -9,10 +9,12 @@ import {
   Radio,
   Zap,
   Inbox,
+  ArrowRight,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { ActivityItem, ActivityKind } from '@/lib/dashboard/types'
 import { cn } from '@/lib/utils'
+import { buttonVariants } from '@/components/ui/button'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
 
@@ -51,14 +53,15 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
     i === 0 || totalLoaded > PAGE_SIZES[i - 1]
 
   return (
-    <section className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-      <header className="flex items-center justify-between border-b border-border px-5 py-4">
-        <h2 className="text-base font-medium text-foreground">{t('title')}</h2>
+    <section className="overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-foreground/[0.08]">
+      <header className="flex items-center justify-between border-b border-border px-4 py-3">
+        <h2 className="font-heading text-base leading-snug font-medium text-foreground">{t('title')}</h2>
         <Link
           href="/inbox"
-          className="text-xs font-medium text-primary hover:text-primary/80"
+          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground hover:text-foreground')}
         >
           {t('viewAll')}
+          <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </header>
 
@@ -79,12 +82,11 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
       ) : (
         <>
           <ul className="divide-y divide-border">
-            {visible.map((it, i) => {
+            {visible.map((it) => {
               const Icon = KIND_ICON[it.kind]
               // Alternating row background for scanability. bg-muted/40
               // keeps the stripe visible in both light and dark modes
               // (bg-card/40 vanishes against a white card surface in light).
-              const stripe = i % 2 === 0 ? 'bg-transparent' : 'bg-muted/40'
               const row = (
                 <div className="flex items-center gap-3 px-5 py-2.5">
                   <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -99,7 +101,7 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
                 </div>
               )
               return (
-                <li key={it.id} className={cn(stripe, 'transition-colors hover:bg-muted/40')}>
+                <li key={it.id} className="transition-colors hover:bg-muted/40">
                   {it.href ? (
                     <Link href={it.href} className="block">
                       {row}
