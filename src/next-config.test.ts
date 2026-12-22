@@ -33,3 +33,16 @@ describe("next.config Cache-Control", () => {
     },
   );
 });
+
+describe("next.config security headers", () => {
+  it("enforces a CSP that forbids eval, plugins and framing", async () => {
+    const rules = (await nextConfig.headers?.()) ?? [];
+    const headers = new Map(rules.flatMap((r) => r.headers).map((h) => [h.key, h.value]));
+    const csp = headers.get("Content-Security-Policy") ?? "";
+    expect(headers.has("Content-Security-Policy-Report-Only")).toBe(false);
+    expect(csp).not.toContain("'unsafe-eval'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(nextConfig.poweredByHeader).toBe(false);
+  });
+});

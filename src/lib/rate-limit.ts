@@ -120,6 +120,11 @@ export function getClientIp(request: Request): string {
     if (!HEADER_NAME_PATTERN.test(trustedHeader)) return UNKNOWN_CLIENT_IP;
     return readClientIpHeader(request, trustedHeader) ?? UNKNOWN_CLIENT_IP;
   }
+  // Netlify's edge sets this header itself, so a caller can't fake it.
+  if (process.env.SITE_ID) {
+    const ip = readClientIpHeader(request, 'x-nf-client-connection-ip');
+    if (ip) return ip;
+  }
   return (
     readClientIpHeader(request, 'x-real-ip') ??
     readClientIpHeader(request, 'x-forwarded-for') ??

@@ -345,6 +345,7 @@ export function DealForm({
                   </span>
                   <Input
                     type="number"
+                    min={0}
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
                     placeholder="0"

@@ -6,12 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 /**
  * Baseline security headers applied to every response.
  *
- * CSP ships as `Content-Security-Policy-Report-Only` so the browser
- * surfaces violations in the console without blocking anything — once
- * we have confidence nothing legit trips it (two deploys, a pass on
- * every route), flip the key to `Content-Security-Policy` to enforce.
- *
- * The rest of the headers are straight blocks, safe to enforce today:
+ * All of them are enforced, the CSP included:
  *   - HSTS: only meaningful on HTTPS (no-op on http://localhost).
  *   - X-Content-Type-Options / X-Frame-Options / Referrer-Policy:
  *     baseline OWASP hardening, no behavioural cost.
@@ -36,13 +31,16 @@ const SECURITY_HEADERS = [
     value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()",
   },
   {
-    key: "Content-Security-Policy-Report-Only",
+    key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next.js needs 'unsafe-inline' for its inline hydration script
-      // and 'unsafe-eval' in dev + some production optimisations.
-      // Nonce-based CSP is a later project.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      // Next.js needs 'unsafe-inline' for its inline hydration script;
+      // a nonce-based CSP is a later project. The voice-note encoder is
+      // WebAssembly. Only the dev server evaluates strings as code.
+      `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${
+        process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""
+      }`,
+      "object-src 'none'",
       // Tailwind + inline style attributes on lots of components.
       "style-src 'self' 'unsafe-inline'",
       // Supabase public-bucket avatars, contact avatars (arbitrary
@@ -68,6 +66,7 @@ const APP_LOCALE = ["en", "pt", "es", "ko", "id"].includes(process.env.NEXT_PUBL
   : "en";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   turbopack: {
     resolveAlias: {
       "@app-messages": `./messages/${APP_LOCALE}.json`,

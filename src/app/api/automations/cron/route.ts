@@ -1,6 +1,8 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { getClientIp } from '@/lib/rate-limit'
+import { logSecurityEvent } from '@/lib/security-log'
 import {
   claimPendingExecution,
   expireAwaitingReplies,
@@ -32,6 +34,7 @@ export async function GET(request: Request) {
     suppliedBuf.length !== expectedBuf.length ||
     !timingSafeEqual(suppliedBuf, expectedBuf)
   ) {
+    await logSecurityEvent('cron_bad_secret', { ip: getClientIp(request), detail: 'automations' })
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

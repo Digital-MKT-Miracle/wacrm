@@ -18,6 +18,8 @@ import { reopenClosedConversation } from '@/lib/conversations/reopen'
 import { claimFirstInboundMessage } from '@/lib/conversations/first-inbound'
 import { recordMetaReferral } from '@/lib/contacts/referral-source'
 import { tagPromoCode } from '@/lib/contacts/promo-code-tag'
+import { getClientIp } from '@/lib/rate-limit'
+import { logSecurityEvent } from '@/lib/security-log'
 import {
   verifyMetaWebhookSignature,
   verifyTokenMatches,
@@ -262,7 +264,7 @@ export async function POST(request: Request) {
     // 401 (not 200) — we want Meta's delivery dashboard to show failures
     // loudly if a misconfiguration causes signatures to stop matching,
     // rather than silently eating events.
-    console.warn('[webhook] rejected request with invalid signature')
+    await logSecurityEvent('webhook_bad_signature', { ip: getClientIp(request) })
     return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
   }
 

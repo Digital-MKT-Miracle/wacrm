@@ -31,6 +31,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { hasMinRole, isAccountRole, type AccountRole } from "./roles";
 import { getT } from "@/lib/i18n/translate";
+import { logSecurityEvent } from "@/lib/security-log";
 
 const t = getT("LibErrors.auth");
 
@@ -185,6 +186,11 @@ export async function getCurrentAccount(): Promise<AccountContext> {
 export async function requireRole(min: AccountRole): Promise<AccountContext> {
   const ctx = await getCurrentAccount();
   if (!hasMinRole(ctx.role, min)) {
+    await logSecurityEvent("role_denied", {
+      userId: ctx.userId,
+      accountId: ctx.accountId,
+      detail: `${ctx.role} needs ${min}`,
+    });
     throw new ForbiddenError(
       t("requiresRole", { min: t(`roleNames.${min}`) }),
     );

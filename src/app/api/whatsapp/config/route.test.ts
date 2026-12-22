@@ -76,6 +76,7 @@ function makeSupabaseMock() {
 
 let supabaseMock = makeSupabaseMock()
 
+vi.mock('@/lib/security-log', () => ({ logSecurityEvent: vi.fn() }))
 vi.mock('@/lib/supabase/server', () => ({
   createClient: vi.fn(async () => supabaseMock),
 }))

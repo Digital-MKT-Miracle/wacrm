@@ -34,7 +34,9 @@ import { findActiveKeyByHash, touchLastUsed } from '@/lib/api-keys/store';
 import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
 import { hasScope, type ApiScope } from '@/lib/api-keys/scopes';
 import { forbidden, rateLimited, unauthorized } from '@/lib/api/v1/respond';
-import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
+import { getClientIp, RATE_LIMITS } from '@/lib/rate-limit';
+import { logSecurityEvent } from '@/lib/security-log';
+import { checkSharedRateLimit } from '@/lib/shared-rate-limit';
 
 export interface ApiKeyContext {
   /** Discriminant — lets shared logic tell key auth from cookie auth. */
@@ -81,6 +83,12 @@ export async function requireApiKey(
 ): Promise<ApiKeyContext> {
   const presented = extractKey(request);
   if (!presented || !looksLikeApiKey(presented)) {
+    if (presented) {
+      await logSecurityEvent('api_key_rejected', {
+        ip: getClientIp(request),
+        detail: 'malformed',
+      });
+    }
     throw unauthorized();
   }
 
@@ -89,12 +97,13 @@ export async function requireApiKey(
     // Covers unknown, revoked, and expired keys alike — we don't
     // distinguish them on the wire so a probe can't learn whether a
     // key ever existed.
+    await logSecurityEvent('api_key_rejected', { ip: getClientIp(request) });
     throw unauthorized();
   }
 
   // Rate-limit per key, before the scope check, so an unauthorized-
   // scope caller still can't hammer the endpoint for free.
-  const limit = checkRateLimit(`apikey:${row.id}`, RATE_LIMITS.publicApi);
+  const limit = await checkSharedRateLimit(`apikey:${row.id}`, RATE_LIMITS.publicApi);
   if (!limit.success) {
     throw rateLimited(limit);
   }

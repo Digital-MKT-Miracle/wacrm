@@ -136,6 +136,11 @@ beforeEach(() => {
   h.sendTypingIndicator.mockResolvedValue(undefined)
 })
 
+vi.mock('@/lib/shared-rate-limit', async () => {
+  const { checkRateLimit } = await import('@/lib/rate-limit')
+  return { checkSharedRateLimit: vi.fn(async (...a: Parameters<typeof checkRateLimit>) => checkRateLimit(...a)) }
+})
+
 describe('dispatchInboundToAiReply — eligibility gates', () => {
   it('claims a slot and sends on the happy path', async () => {
     await dispatchInboundToAiReply(ARGS)
